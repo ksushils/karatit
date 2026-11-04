@@ -312,3 +312,51 @@ a.card .link { margin-top: 1rem; font-size: .92rem; }
 @media (max-width: 640px) {
   .routes, .tiers, .cards--3 { grid-template-columns: 1fr; }
 }
+
+/* ---------- Group structure ---------- */
+.group { display: grid; justify-items: center; }
+.group__hub { display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem 2rem; border-radius: 18px; border: 1px solid var(--gold-400); background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, .2), transparent 60%), linear-gradient(160deg, #0b2370, #061445); box-shadow: 0 0 40px rgba(231, 191, 85, .18); max-width: 640px; position: relative; z-index: 1; }
+.group__hub img { border-radius: 12px; flex: none; }
+.group__hub h3 { font-size: 1.7rem; }
+.group__hub h3 small { font-family: Inter, sans-serif; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: #1a1200; background: var(--gold-grad); padding: .2rem .6rem; border-radius: 999px; margin-left: .5rem; vertical-align: middle; }
+.group__hub p { color: var(--muted); font-size: .92rem; margin-top: .3rem; }
+.group__children { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; width: 100%; padding-top: 3rem; }
+.group__children::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 1.5rem; background: var(--gold-400); }
+.group__children::after { content: ""; position: absolute; top: 1.5rem; left: 12.5%; right: 12.5%; height: 2px; background: linear-gradient(90deg, var(--cyan-400), var(--gold-400), var(--cyan-400)); }
+.group__co { position: relative; padding: 1.4rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); transition: .25s; }
+.group__co::before { content: ""; position: absolute; top: -1.5rem; left: 50%; width: 2px; height: 1.5rem; background: var(--cyan-400); }
+.group__co:hover { border-color: var(--gold-400); transform: translateY(-4px); }
+.group__co span { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--cyan-400); }
+.group__co h4 { font-size: 1.45rem; margin: .3rem 0; }
+.group__co p { color: var(--muted); font-size: .9rem; }
+.shared { margin-top: 2.5rem; padding: 1.8rem; border-radius: 18px; border: 1px dashed rgba(231, 191, 85, .45); background: rgba(10, 26, 79, .35); }
+.shared h3 { color: var(--gold-300); margin-bottom: 1rem; }
+.shared ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem 1.2rem; }
+.shared li { padding-left: 1.4rem; position: relative; color: #cdd8f6; font-size: .94rem; }
+.shared li::before { content: "◆"; position: absolute; left: 0; color: var(--gold-400); font-size: .75rem; top: .2em; }
+
+/* ---------- WhatsApp phone mockup ---------- */
+.phone { width: min(360px, 100%); justify-self: center; border-radius: 34px; padding: 12px; background: #01040f; border: 1px solid rgba(231, 191, 85, .55); box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 60px rgba(26, 79, 224, .25); }
+.phone__bar { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; border-radius: 24px 24px 0 0; background: linear-gradient(90deg, #0b2370, #12308f); }
+.phone__bar img { border-radius: 50%; }
+.phone__bar b { display: block; font-size: .95rem; }
+.phone__bar small { color: var(--muted); font-size: .75rem; }
+.phone__chat { display: flex; flex-direction: column; gap: .6rem; padding: 1rem; min-height: 400px; border-radius: 0 0 24px 24px; background: radial-gradient(circle at 50% 0%, rgba(26, 79, 224, .18), transparent 70%), #030a24; }
+.msg { max-width: 85%; padding: .6rem .85rem; border-radius: 14px; font-size: .88rem; line-height: 1.45; margin: 0 !important; color: var(--text) !important; }
+.msg--in { align-self: flex-end; background: linear-gradient(135deg, #1a4fe0, #2563eb); border-bottom-right-radius: 4px; }
+.msg--out { align-self: flex-start; background: #0d1e54; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg--out b { color: var(--gold-300); }
+.msg--btns { display: flex; gap: .4rem; padding: 0; background: none; border: 0; }
+.msg--btns span { padding: .45rem .7rem; border-radius: 999px; border: 1px solid var(--gold-400); color: var(--gold-300); font-size: .8rem; }
+
+@media (max-width: 1024px) { .shared ul { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 820px) {
+  .group__children { grid-template-columns: 1fr 1fr; padding-top: 1.5rem; }
+  .group__children::after, .group__co::before { display: none; }
+  .group__children::before { height: 1.5rem; top: 0; }
+  .group__hub { flex-direction: column; text-align: center; padding: 1.4rem; }
+}
+@media (max-width: 560px) {
+  .group__children, .shared ul { grid-template-columns: 1fr; }
+  .group__children::before { display: none; }
+}

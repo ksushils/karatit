@@ -64,8 +64,8 @@ SERVICES = [
     {
         "slug": "ai-services",
         "icon": "◆",
-        "title": "AI Services",
-        "short": "AI Services",
+        "title": "AI Solutions",
+        "short": "AI Solutions",
         "summary": "AI agents, private assistants, document intelligence and data analytics.",
         "headline": "Practical AI that pays for itself",
         "intro": [
@@ -106,6 +106,143 @@ SERVICES = [
         ],
         "related": ["data-centre", "cloud-hosting", "ecommerce-web"],
         "cat": "ai",
+    },
+    {
+        "slug": "whatsapp-chatbots",
+        "icon": "◆",
+        "title": "WhatsApp Chatbots",
+        "short": "WhatsApp Chatbots",
+        "summary": "AI-powered WhatsApp assistants for sales, support and bookings, available 24/7.",
+        "headline": "Meet your customers where they already chat",
+        "intro": [
+            "Most of your customers already use WhatsApp every day. We build AI chatbots on the official WhatsApp Business Platform that answer questions, qualify leads, book appointments and resolve support requests instantly, at any hour.",
+            "Our bots connect to your website, catalogue, CRM and helpdesk, and hand over to a real person with the full conversation when a human is needed.",
+        ],
+        "pains": [
+            "Customers waiting hours for replies to simple questions",
+            "Staff answering the same questions again and again",
+            "Leads lost outside office hours",
+            "Personal WhatsApp numbers used for business, with no oversight",
+            "No record of customer conversations in your CRM",
+        ],
+        "approach": [
+            ("Design", "We map your top customer questions and journeys, then agree tone, scope and hand-off rules."),
+            ("Build & connect", "We set up your verified business number, train the AI on your content and connect your systems."),
+            ("Launch & improve", "Go live, review conversation analytics and keep improving answers every month."),
+        ],
+        "tiers": [
+            ("Starter Bot", "FAQs and lead capture", ["WhatsApp Business Platform setup", "AI answers from your website & FAQs", "Lead capture to email or CRM", "Human hand-off"]),
+            ("Business Bot", "Sales & support automation", ["Everything in Starter", "Order status & tracking lookups", "Appointment booking", "Shared team inbox", "Multi-language replies"]),
+            ("Enterprise Bot", "Fully integrated assistant", ["Everything in Business", "CRM, ERP & helpdesk integration", "Broadcasts & opt-in campaigns", "Custom workflows & APIs", "Advanced analytics"]),
+        ],
+        "benefits": [
+            ("24/7 instant replies", "Answer customers in seconds, day or night."),
+            ("AI that knows your business", "Trained on your products, policies and FAQs, with guardrails."),
+            ("Smooth human hand-off", "Your team takes over seamlessly, with the full chat history."),
+            ("Rich messages", "Buttons, lists, images, documents and location sharing."),
+            ("Campaigns & notifications", "Opt-in broadcasts, reminders and order updates."),
+            ("Compliant & secure", "Built on the official WhatsApp Business Platform, with GDPR-aware data handling."),
+        ],
+        "proof": "Built by the team that runs customer service for the Karat group, on the same AI stack that powers our support assistants.",
+        "faqs": [
+            ("Do we need a new phone number?", "You need a number dedicated to the WhatsApp Business Platform. This can be a new number or an existing business line that isn't already used on the WhatsApp app."),
+            ("Can the bot speak multiple languages?", "Yes. The AI can detect the customer's language and reply in it."),
+            ("Are there WhatsApp messaging fees?", "WhatsApp charges per conversation or message, depending on the type. We'll explain current pricing and estimate your costs up front."),
+            ("Can our team still reply manually?", "Yes. A shared inbox lets your staff see every conversation and step in at any time."),
+        ],
+        "related": ["whatsapp-ordering", "ai-services", "ecommerce-web"],
+        "cat": "whatsapp",
+    },
+    {
+        "slug": "whatsapp-ordering",
+        "icon": "◆",
+        "title": "WhatsApp Ordering System",
+        "short": "WhatsApp Ordering",
+        "summary": "Let customers browse, order and pay directly inside WhatsApp.",
+        "headline": "Turn every chat into an order",
+        "intro": [
+            "Our WhatsApp ordering system lets customers browse your catalogue, build a basket, pay and track delivery without leaving WhatsApp. It suits retailers, restaurants, takeaways, wholesalers and trade counters.",
+            "Orders flow straight into your store, stock and kitchen or warehouse systems, so there's no copying messages into spreadsheets.",
+        ],
+        "pains": [
+            "Orders arriving as free-text messages that staff retype by hand",
+            "Mistakes in quantities, addresses and payment",
+            "Marketplace and delivery-app commissions eating your margin",
+            "Repeat customers who find ordering online too fiddly",
+            "No easy way to send offers to customers who want them",
+        ],
+        "approach": [
+            ("Set up catalogue", "We sync your products, prices and stock from your store or POS into WhatsApp."),
+            ("Connect checkout", "We add secure payment links, delivery or collection options and order confirmations."),
+            ("Automate fulfilment", "Orders go straight to your dashboard, store, printer or warehouse, with status updates back to the customer."),
+        ],
+        "tiers": [
+            ("Order Lite", "Small businesses & restaurants", ["WhatsApp catalogue & basket", "Payment links", "Order dashboard", "Order confirmations"]),
+            ("Order Pro", "Growing retailers", ["Everything in Lite", "Store/POS stock sync", "Delivery slots & tracking updates", "Reorder & favourites", "Abandoned-basket reminders"]),
+            ("Order Enterprise", "Multi-branch & wholesale", ["Everything in Pro", "Multi-location routing", "Trade pricing & accounts", "ERP & accounts integration", "AI order assistant"]),
+        ],
+        "benefits": [
+            ("Order in the chat", "Browse, add to basket and check out in one conversation."),
+            ("Secure payments", "Card and digital-wallet payment links through your payment provider."),
+            ("Live stock & pricing", "Synced with your e-commerce store or POS."),
+            ("Automatic updates", "Confirmation, dispatch and delivery messages sent for you."),
+            ("Keep your margin", "Take direct orders without third-party marketplace commission."),
+            ("AI order assistant", "Customers can type their order naturally and the AI builds the basket."),
+        ],
+        "proof": "Built on the same e-commerce stack that runs RC Shopper and RC Kitout, and ready to plug into your existing store, stock and payments.",
+        "faqs": [
+            ("Which businesses is this for?", "Any business that takes repeat or local orders, such as restaurants, takeaways, grocers, retailers, wholesalers and trade suppliers."),
+            ("Does it work with our current online store?", "Yes. We integrate with common e-commerce and POS platforms, or provide a standalone order dashboard."),
+            ("How do customers pay?", "Through secure payment links from your chosen provider, or cash or card on delivery where you allow it."),
+            ("How quickly can we launch?", "A standard set-up is usually live within a few weeks, depending on catalogue size and integrations."),
+        ],
+        "related": ["whatsapp-chatbots", "marketplace", "ecommerce-web"],
+        "cat": "whatsapp",
+    },
+    {
+        "slug": "marketplace",
+        "icon": "■",
+        "title": "Marketplace Solutions",
+        "short": "Marketplaces",
+        "summary": "Multi-vendor marketplace platforms, and selling across Amazon, eBay and more.",
+        "headline": "Build a marketplace, or win on someone else's",
+        "intro": [
+            "We help businesses grow through marketplaces in two ways. We build multi-vendor marketplace platforms where many sellers trade under your brand. We also connect your store to major marketplaces such as Amazon and eBay, so you can sell everywhere from one place.",
+            "Both are built on the same e-commerce experience behind our own retail brands, with stock, orders and pricing kept in sync automatically.",
+        ],
+        "pains": [
+            "Managing stock separately on every channel, and overselling",
+            "Listing products one by one on each marketplace",
+            "A marketplace idea with no platform to run it on",
+            "Vendor onboarding, commissions and payouts handled in spreadsheets",
+            "No single view of sales across channels",
+        ],
+        "approach": [
+            ("Strategy", "We choose the right channels or marketplace model, commission structure and vendor journey."),
+            ("Build & integrate", "We build the platform or connectors, migrate catalogues and set up payments and payouts."),
+            ("Scale", "Listing optimisation, AI product content, automation and channel analytics."),
+        ],
+        "tiers": [
+            ("Multichannel Selling", "Sell on existing marketplaces", ["Amazon, eBay & other channel integration", "Central stock & order sync", "Bulk listing & pricing rules", "AI-optimised listings"]),
+            ("Multi-vendor Marketplace", "Your own marketplace platform", ["Vendor sign-up & dashboards", "Commission & payout management", "Product approval workflows", "Reviews, search & filters"]),
+            ("Marketplace Enterprise", "Scale & automate", ["Everything in Multi-vendor", "B2B & trade features", "ERP, PIM & logistics integration", "Mobile apps & WhatsApp ordering", "Dedicated growth team"]),
+        ],
+        "benefits": [
+            ("Vendor management", "Onboarding, verification, dashboards and storefronts for every seller."),
+            ("Commissions & payouts", "Flexible commission rules and automated split payments."),
+            ("Channel sync", "One catalogue and stock pool across your store and marketplaces."),
+            ("AI product content", "Titles, descriptions and attributes generated at scale for every channel."),
+            ("Search & discovery", "Fast faceted search, filters and recommendations."),
+            ("Hosted & managed", "Hosted in our data centre or the cloud, monitored 24/7."),
+        ],
+        "proof": "Our retail brands RC Shopper and RC Kitout manage large catalogues of kits, spares and hop-ups. We bring that catalogue and stock-sync experience to every marketplace project.",
+        "faqs": [
+            ("Can you build a marketplace from scratch?", "Yes. We build multi-vendor platforms on proven open-source and commercial frameworks, customised to your model."),
+            ("Which marketplaces can you connect to?", "Major channels such as Amazon and eBay, plus others through integrations. Tell us which channels you need."),
+            ("How do vendor payouts work?", "We set up split payments through your payment provider, so commissions are deducted and vendors are paid automatically."),
+        ],
+        "related": ["ecommerce-web", "whatsapp-ordering", "ai-services"],
+        "cat": "commerce",
     },
     {
         "slug": "data-centre",
@@ -346,7 +483,7 @@ def header(r):
     return f"""<!-- HEADER -->
 <div class="topbar">
   <div class="container topbar__inner">
-    <span>Managed IT · AI · Data Centre · E-commerce</span>
+    <span>Parent company of the Karat group · IT · AI · WhatsApp · Marketplaces</span>
     <nav aria-label="Utility">
       <a href="{r}contact.html#support">Customer Support</a>
       <a href="mailto:{SUPPORT}">{SUPPORT}</a>
@@ -368,10 +505,9 @@ def header(r):
         <div class="mega">{items}<a class="mega__all" href="{r}services/index.html">View all services →</a></div>
       </div>
       <a href="{r}services/ai-services.html">AI</a>
-      <a href="{r}services/data-centre.html">Data Centre</a>
-      <a href="{r}index.html#portfolio">Our Brands</a>
-      <a href="{r}index.html#why">Why Karat</a>
-      <a href="{r}contact.html" class="btn btn--gold btn--sm">Contact us</a>
+      <a href="{r}services/whatsapp-chatbots.html">WhatsApp</a>
+      <a href="{r}index.html#group">Karat Group</a>
+            <a href="{r}contact.html" class="btn btn--gold btn--sm">Contact us</a>
     </nav>
   </div>
 </header>
@@ -385,11 +521,11 @@ def footer(r):
   <div class="container footer__inner">
     <div>
       <a class="brand" href="{r}index.html"><img src="{r}assets/img/karat-logo.jpg" alt="" width="40" height="40"><span>KARAT<b>IT</b></span></a>
-      <p>Managed IT, AI and data centre services. Part of the Karat group.</p>
+      <p>The parent technology company of the Karat group, running IT, AI and digital platforms for our own brands and for clients.</p>
     </div>
     <div><h4>Services</h4>{svc}</div>
     <div><h4>Our brands</h4><a href="https://rcshopper.com/" target="_blank" rel="noopener">RC Shopper</a><a href="https://rckitout.com/" target="_blank" rel="noopener">RC Kitout</a><a href="{r}index.html#bim">BIM Drawings</a><a href="https://karatracing.com/" target="_blank" rel="noopener">Karat Racing</a></div>
-    <div><h4>Company</h4><a href="{r}index.html#why">About</a><a href="{r}contact.html">Contact</a><a href="{r}contact.html#support">Support</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+    <div><h4>Company</h4><a href="{r}index.html#group">About the group</a><a href="{r}contact.html">Contact</a><a href="{r}contact.html#support">Support</a><a href="#">Privacy</a><a href="#">Terms</a></div>
   </div>
   <div class="container footer__legal">© <span id="year">2026</span> Karat IT. All rights reserved. · Company reg. no. [TBC] · VAT [TBC]</div>
 </footer>
@@ -535,7 +671,7 @@ def service_page(s):
 
 <section class="cta-band">
   <div class="container cta-band__inner">
-    <div><h2>Ready to talk about {e(s["short"].lower() if s["short"] != "AI Services" else "AI")}?</h2><p>Book a free, no-obligation discovery call with a Karat IT engineer.</p></div>
+    <div><h2>Ready to talk about {e(s["short"] if s["short"].startswith(("AI", "WhatsApp")) else s["short"].lower())}?</h2><p>Book a free, no-obligation discovery call with a Karat IT engineer.</p></div>
     <a class="btn btn--gold" href="{r}contact.html?topic={e(s["title"])}">Speak to our team</a>
   </div>
 </section>
