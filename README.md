@@ -2,7 +2,10 @@
 
 Static site for Karat IT: managed IT, AI services, data centre management, and the platforms we run (RC Shopper, RC Kitout, BIM Drawings, Karat Racing).
 
-- `index.html`: single-page site
+- `index.html`: homepage
+- `services/`: services hub plus 7 service pages (managed IT, AI, data centre, cloud & backup, cyber security, networking, e-commerce & web)
+- `contact.html`: contact page with sales, support, security assessment and partner routes, plus an enquiry form
+- `scripts/build.py`: **generates the service pages, services hub and contact page, and syncs the shared header/footer into `index.html`.** Edit the content in this file, then run `python3 scripts/build.py`. Don't hand-edit the generated pages.
 - `assets/css/style.css`: blue and gold theme taken from the logo
 - `assets/js/main.js`: mobile nav, service filters, scroll reveal, stats count-up, video pause/play
 - `assets/video/hero.{webm,mp4}`: 10 s looping circuit-board background video (original, rendered for this site)
@@ -13,4 +16,7 @@ To preview, open `index.html` in a browser, or run `python3 -m http.server` and 
 - Email addresses (`hello@` / `support@karatit.co.uk`)
 - Company registration and VAT numbers in the footer
 - Stats figures and BIM Drawings details/URL
+- Office address and phone number on the contact page; data centre location and certifications (Data Centre FAQ)
+- Service tiers and response times on the contact page are suggested wording; adjust them to match your real SLAs
+- Accreditation logos (e.g. ISO 27001, Cyber Essentials) and customer case studies: add once available
 - The contact form opens a mailto link; connect it to a form backend before launch

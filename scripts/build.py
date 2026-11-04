@@ -1,0 +1,675 @@
+#!/usr/bin/env python3
+"""Generate Karat IT service pages, services hub and contact page.
+
+Run from the repo root:  python3 scripts/build.py
+Edit the SERVICES data below, then re-run. The shared header and footer are
+also written into index.html between the <!-- HEADER --> / <!-- FOOTER --> markers.
+"""
+from pathlib import Path
+import html
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+SALES = "hello@karatit.co.uk"
+SUPPORT = "support@karatit.co.uk"
+
+# ---------------------------------------------------------------- content
+SERVICES = [
+    {
+        "slug": "managed-it",
+        "icon": "●",
+        "title": "Managed IT & Helpdesk",
+        "short": "Managed IT",
+        "summary": "Device management, user support and IT lifecycle for a fixed monthly fee.",
+        "headline": "IT that just works, so your team can too",
+        "intro": [
+            "Karat IT becomes your IT department, or works alongside the one you already have. We take on day-to-day support, monitoring, patching, licensing and the planning that keeps technology ahead of the business.",
+            "We use the same tooling and processes to keep our own retail, engineering and motorsport businesses running every day.",
+        ],
+        "pains": [
+            "Staff losing hours to slow laptops, logins and printer problems",
+            "No clear owner for IT, so issues bounce between suppliers",
+            "Unpatched devices and unknown software creating risk",
+            "Starters and leavers handled manually and inconsistently",
+            "IT spend that is hard to predict or justify",
+        ],
+        "approach": [
+            ("Assess", "We audit devices, users, licences and risks, then agree priorities with you."),
+            ("Stabilise", "We onboard everything into monitoring, fix quick wins and document the estate."),
+            ("Run & improve", "Proactive support with monthly reporting and a quarterly technology roadmap."),
+        ],
+        "tiers": [
+            ("Essential", "Remote helpdesk during business hours", ["Unlimited remote support", "Patch & antivirus management", "Microsoft 365 administration", "Monthly health report"]),
+            ("Professional", "Our most popular plan for growing teams", ["Everything in Essential", "On-site visits", "Starter/leaver automation", "Backup monitoring", "Quarterly roadmap reviews"]),
+            ("Enterprise", "Co-managed IT with extended cover", ["Everything in Professional", "Extended-hours & 24/7 options", "Named service manager", "Custom SLAs", "Project & change management"]),
+        ],
+        "benefits": [
+            ("Fast response", "Tickets triaged within minutes by engineers who know your setup."),
+            ("Predictable cost", "Per-user pricing with no surprise call-out bills."),
+            ("Proactive monitoring", "We often spot failing disks, full drives and expiring certificates before you notice them."),
+            ("Device lifecycle", "Procurement, build, deployment, refresh and secure disposal."),
+            ("Microsoft 365 & Google", "Licensing, Teams, SharePoint, Intune and email managed for you."),
+            ("Clear reporting", "Plain-English reports on tickets, risks and recommendations."),
+        ],
+        "proof": "Karat IT supports the staff, workshop and devices behind RC Shopper, RC Kitout, BIM Drawings and Karat Racing.",
+        "faqs": [
+            ("Do you replace our in-house IT person?", "Not necessarily. Many clients use our co-managed plan, where we handle the helpdesk, monitoring and out-of-hours cover so their internal team can focus on projects."),
+            ("How is pricing worked out?", "Mostly per user per month, with servers and network devices priced separately. You'll get a fixed quote after the initial assessment."),
+            ("Is there a minimum contract?", "We typically work on 12-month agreements after an onboarding period. Contact us to discuss shorter terms."),
+            ("Can you support remote and hybrid staff?", "Yes. Devices are managed from the cloud, so we can support users wherever they work."),
+        ],
+        "related": ["cyber-security", "networking", "cloud-hosting"],
+        "cat": "managed",
+    },
+    {
+        "slug": "ai-services",
+        "icon": "◆",
+        "title": "AI Services",
+        "short": "AI Services",
+        "summary": "AI agents, private assistants, document intelligence and data analytics.",
+        "headline": "Practical AI that pays for itself",
+        "intro": [
+            "We help organisations move from AI curiosity to AI in production. That starts with finding the highest-value use cases, then building secure, measurable solutions that plug into the systems you already use.",
+            "We use AI across our own brands every day, for product content, customer service, stock forecasting and drawing data extraction. You get lessons from live deployments, not theory.",
+        ],
+        "pains": [
+            "Lots of AI ideas, but no clear starting point or business case",
+            "Staff pasting sensitive data into public AI tools",
+            "Knowledge locked away in documents, manuals and inboxes",
+            "Repetitive admin: data entry, email triage and order queries",
+            "Pilots that never make it into day-to-day use",
+        ],
+        "approach": [
+            ("Discover", "A half-day workshop to map processes, data and quick wins, scored by value and effort."),
+            ("Prototype", "A working proof of concept on your own data in weeks, with agreed success metrics."),
+            ("Deploy & govern", "Secure rollout, staff training, monitoring and ongoing improvement."),
+        ],
+        "tiers": [
+            ("AI Workshop", "Find your best opportunities", ["Use-case discovery session", "Data & risk review", "Prioritised AI roadmap", "Business-case estimates"]),
+            ("AI Pilot", "Prove the value fast", ["One production-ready use case", "Integration with your systems", "Success metrics & reporting", "User training"]),
+            ("AI Managed Service", "Run AI like any other system", ["Multiple agents & assistants", "Model hosting (cloud or our data centre)", "Monitoring, evaluation & tuning", "Governance & usage policies"]),
+        ],
+        "benefits": [
+            ("AI agents", "Agents that resolve customer and staff queries, update systems and hand off to humans when needed."),
+            ("Private knowledge assistants", "Retrieval-augmented (RAG) assistants that answer from your own documents, with sources cited."),
+            ("Document & OCR intelligence", "Extract data from invoices, forms and technical drawings automatically."),
+            ("Vision AI", "Image classification, quality checks and product imagery workflows."),
+            ("Data & analytics", "Dashboards, forecasting and pipelines that turn raw data into decisions."),
+            ("Secure by design", "Your data stays yours, with options for private hosting in our UK data centre."),
+        ],
+        "proof": "We built AI-written product content and customer-support assistants for RC Shopper and RC Kitout, drawing-data extraction for BIM Drawings, and telemetry analytics for Karat Racing.",
+        "faqs": [
+            ("Is our data used to train public models?", "No. We use enterprise AI services and private deployments where your data is not used for training, and we document where it is processed."),
+            ("Do we need clean data before starting?", "No. Part of the workshop is assessing what you have. Many valuable use cases work with your existing documents and systems."),
+            ("Which AI models do you use?", "We choose models to fit the job, cost and data-sensitivity needs, from leading cloud models to open models hosted privately."),
+            ("How quickly can we see results?", "A focused pilot is usually live within a few weeks of the workshop."),
+        ],
+        "related": ["data-centre", "cloud-hosting", "ecommerce-web"],
+        "cat": "ai",
+    },
+    {
+        "slug": "data-centre",
+        "icon": "▣",
+        "title": "Data Centre Services",
+        "short": "Data Centre",
+        "summary": "Colocation, dedicated servers and full-stack data centre management.",
+        "headline": "Infrastructure you can rely on, managed end to end",
+        "intro": [
+            "Karat IT manages a data centre environment that hosts our own portfolio and our clients' workloads. We look after the full stack: facility, power and cooling, hardware, virtualisation, and the applications on top.",
+            "Whether you need rack space, dedicated servers, GPU capacity for AI, or a team to run your existing on-premises estate, we take responsibility for uptime.",
+        ],
+        "pains": [
+            "Ageing servers in a comms cupboard with no redundancy",
+            "Unpredictable public-cloud bills for steady, always-on workloads",
+            "No in-house expertise for hardware, storage and virtualisation",
+            "Data residency or compliance needs that rule out some clouds",
+            "AI workloads that need GPU capacity without hyperscaler pricing",
+        ],
+        "approach": [
+            ("Design", "We size compute, storage, network and resilience for your workloads and growth."),
+            ("Migrate", "We plan and carry out migration with minimal downtime, including testing and rollback plans."),
+            ("Operate", "24/7 monitoring, maintenance, capacity planning and hardware lifecycle management."),
+        ],
+        "tiers": [
+            ("Colocation", "Your hardware, our facility", ["Rack & part-rack space", "Redundant power & cooling", "Resilient connectivity", "Remote hands"]),
+            ("Dedicated & Private Cloud", "Infrastructure as a service", ["Dedicated servers", "Virtualised private cloud", "Managed storage & backup", "GPU-ready options"]),
+            ("Fully Managed", "We run it all", ["OS, hypervisor & app management", "24/7 monitoring & on-call", "Patching & security hardening", "Capacity & lifecycle planning"]),
+        ],
+        "benefits": [
+            ("24/7 monitoring", "Alerting and on-call engineers around the clock."),
+            ("Resilience", "Redundant power, cooling and network paths, designed to remove single points of failure."),
+            ("GPU-ready", "Capacity for AI inference and training workloads."),
+            ("Predictable pricing", "Fixed monthly costs for always-on workloads."),
+            ("Hybrid connectivity", "Private links to public clouds for hybrid architectures."),
+            ("Lifecycle services", "Procurement, installation, refresh and certified secure disposal."),
+        ],
+        "proof": "Our data centre hosts the platforms, databases and AI workloads behind the Karat portfolio, including our e-commerce stores and BIM rendering and storage.",
+        "faqs": [
+            ("Where is the data centre?", "Location and facility details are shared during the sales process. [Add location and certifications here.]"),
+            ("Can we visit?", "Yes. Contact us and we'll arrange a site tour."),
+            ("Do you support hybrid with AWS or Azure?", "Yes. We design and manage hybrid set-ups, so each workload runs where it makes most sense."),
+            ("What happens to old hardware?", "We offer certified data wiping and environmentally responsible disposal."),
+        ],
+        "related": ["cloud-hosting", "ai-services", "cyber-security"],
+        "cat": "infra",
+    },
+    {
+        "slug": "cloud-hosting",
+        "icon": "▣",
+        "title": "Cloud, Hosting & Backup",
+        "short": "Cloud & Backup",
+        "summary": "Hybrid and public cloud, web hosting, backup and disaster recovery.",
+        "headline": "The right workload in the right place",
+        "intro": [
+            "Not everything belongs in the public cloud, and not everything belongs on-premises. We design hybrid platforms across our data centre and the major public clouds, then manage them for performance, security and cost.",
+            "Backup and disaster recovery come as standard, because every business needs a tested way back from a bad day.",
+        ],
+        "pains": [
+            "Cloud costs growing faster than the business",
+            "Backups that have never been tested",
+            "Websites and apps slowing down at peak traffic",
+            "No documented disaster-recovery plan",
+            "Multiple hosting providers and logins to manage",
+        ],
+        "approach": [
+            ("Review", "We map workloads, costs and dependencies, then recommend where each one should run."),
+            ("Build & migrate", "We build infrastructure as code, migrate in phases and test performance."),
+            ("Optimise", "Ongoing cost reviews, right-sizing, patching and regular recovery tests."),
+        ],
+        "tiers": [
+            ("Managed Hosting", "Websites & applications", ["High-performance web hosting", "SSL, CDN & caching", "Daily backups", "Uptime monitoring"]),
+            ("Hybrid Cloud", "Data centre + public cloud", ["AWS / Azure / private cloud", "Cost optimisation", "Identity & network integration", "Infrastructure as code"]),
+            ("Backup & DR", "Resilience as a service", ["Immutable, off-site backups", "Microsoft 365 backup", "Documented recovery plans", "Scheduled DR testing"]),
+        ],
+        "benefits": [
+            ("Cost control", "Monthly reviews to remove waste and right-size resources."),
+            ("Immutable backups", "Backup copies that ransomware can't encrypt or delete."),
+            ("Tested recovery", "Recovery tests on a schedule, not just when disaster strikes."),
+            ("Peak-ready", "Auto-scaling and caching for sales and launches."),
+            ("Single point of contact", "One team across all of your hosting and cloud."),
+            ("Security baked in", "Hardened builds, least-privilege access and logging."),
+        ],
+        "proof": "We host and scale the RC Shopper and RC Kitout storefronts through seasonal peaks, and run backup and DR across the whole Karat group.",
+        "faqs": [
+            ("Which clouds do you work with?", "Our own data centre and private cloud, plus major public clouds such as AWS and Microsoft Azure."),
+            ("Can you take over our existing hosting?", "Yes. We'll audit what you have and migrate it with a planned cut-over."),
+            ("How often are backups tested?", "We agree a testing schedule with you, typically quarterly for critical systems."),
+        ],
+        "related": ["data-centre", "cyber-security", "ecommerce-web"],
+        "cat": "infra",
+    },
+    {
+        "slug": "cyber-security",
+        "icon": "▲",
+        "title": "Cyber Security",
+        "short": "Cyber Security",
+        "summary": "Endpoint, identity, email and network security, with a free assessment.",
+        "headline": "Security built in, not bolted on",
+        "intro": [
+            "Cyber attacks target businesses of every size. We cover the controls that matter most: identity, devices, email, backup, network and people, then monitor them continuously.",
+            "Start with a free security assessment and get a clear, prioritised action plan.",
+        ],
+        "pains": [
+            "Phishing emails reaching staff inboxes",
+            "Accounts without multi-factor authentication",
+            "Unpatched devices and unsupported software",
+            "Customer or insurer security questionnaires you can't answer",
+            "No plan for what to do if you're breached",
+        ],
+        "approach": [
+            ("Assess", "A free security review benchmarked against recognised frameworks."),
+            ("Harden", "Close the biggest gaps first: MFA, patching, email filtering and backups."),
+            ("Monitor & respond", "Continuous monitoring, threat detection and an incident-response plan."),
+        ],
+        "tiers": [
+            ("Security Assessment", "Free, no obligation", ["External & internal review", "Microsoft 365 security score", "Prioritised action plan", "Executive summary"]),
+            ("Protect", "Core controls managed", ["Endpoint detection & response", "Email security & phishing filtering", "MFA & conditional access", "Patch management"]),
+            ("Protect + Monitor", "Continuous defence", ["Everything in Protect", "Security monitoring & alerting", "Vulnerability scanning", "Staff awareness training", "Incident-response plan"]),
+        ],
+        "benefits": [
+            ("Endpoint protection", "Detection and response on every laptop and server."),
+            ("Identity security", "MFA, conditional access and privileged-access controls."),
+            ("Email security", "Advanced filtering, impersonation protection and DMARC."),
+            ("Vulnerability management", "Regular scanning with prioritised remediation."),
+            ("Security awareness", "Phishing simulations and short training for staff."),
+            ("Compliance support", "Help with Cyber Essentials, insurer questionnaires and GDPR."),
+        ],
+        "proof": "Our security stack protects Karat Group customer data, payment flows and engineering files across all four brands.",
+        "faqs": [
+            ("Is the assessment really free?", "Yes. You get a written report and action plan with no obligation to buy."),
+            ("Can you help us get Cyber Essentials?", "Yes. We'll prepare your environment, fix gaps and guide you through certification."),
+            ("What happens if we're attacked?", "Managed clients get an agreed incident-response process. We'll contain, investigate and recover with you."),
+        ],
+        "related": ["managed-it", "cloud-hosting", "networking"],
+        "cat": "security",
+    },
+    {
+        "slug": "networking",
+        "icon": "●",
+        "title": "Networking & Connectivity",
+        "short": "Networking",
+        "summary": "Office, workshop and site networks, Wi-Fi, VPN and SD-WAN.",
+        "headline": "Fast, secure connections everywhere you work",
+        "intro": [
+            "From a single office to warehouses, workshops and temporary sites, we design, install and manage networks that are fast, secure and visible.",
+            "We've built connectivity for warehouses, design studios and even race paddocks, so we know how to make networks work in demanding places.",
+        ],
+        "pains": [
+            "Wi-Fi black spots and dropped video calls",
+            "A single internet line with no backup",
+            "Flat networks where every device can reach everything",
+            "Slow or unreliable remote access",
+            "No visibility of what's connected",
+        ],
+        "approach": [
+            ("Survey", "Site and Wi-Fi surveys, with traffic analysis and requirements gathering."),
+            ("Design & install", "Structured cabling, switching, firewalls and Wi-Fi, installed and documented."),
+            ("Manage", "24/7 monitoring, firmware updates and change management."),
+        ],
+        "tiers": [
+            ("Site Network", "Single location", ["Firewall, switching & Wi-Fi", "Guest & staff segmentation", "Installation & documentation", "Monitoring"]),
+            ("Multi-site", "Connected locations", ["SD-WAN between sites", "Backup connectivity", "Centralised management", "Secure remote access"]),
+            ("Event & Temporary", "Pop-up connectivity", ["4G/5G bonded links", "Rapid deployment kits", "On-site engineering", "Trackside & event Wi-Fi"]),
+        ],
+        "benefits": [
+            ("Wi-Fi that works", "Survey-led design for coverage and capacity."),
+            ("Built-in resilience", "Dual connections and automatic failover."),
+            ("Segmentation", "Separate networks for staff, guests, CCTV and IoT."),
+            ("Secure remote access", "Zero-trust and VPN access for hybrid teams."),
+            ("Visibility", "Dashboards showing devices, usage and alerts."),
+            ("One supplier", "Lines, hardware and support from a single partner."),
+        ],
+        "proof": "We run the network for the RC Shopper workshop and warehouse, plus trackside connectivity for Karat Racing race weekends.",
+        "faqs": [
+            ("Can you supply internet lines?", "Yes. We source business broadband, leased lines and 4G/5G backup through our partners."),
+            ("Do you work with existing equipment?", "Where it's supported and secure, yes. Otherwise we'll recommend replacements."),
+        ],
+        "related": ["managed-it", "cyber-security", "data-centre"],
+        "cat": "managed",
+    },
+    {
+        "slug": "ecommerce-web",
+        "icon": "■",
+        "title": "E-commerce & Web Development",
+        "short": "E-commerce & Web",
+        "summary": "Online stores, websites, web apps and integrations, proven on our own brands.",
+        "headline": "E-commerce built by people who run their own stores",
+        "intro": [
+            "We don't just build online stores, we run them. RC Shopper and RC Kitout are Karat brands, so every feature we recommend has been tested on real customers, real orders and real peak trading.",
+            "We design, build, host and grow websites and stores, and connect them to your stock, accounts, shipping and marketing systems.",
+        ],
+        "pains": [
+            "A slow store that loses customers at checkout",
+            "Manual order processing and stock updates",
+            "Selling internationally without proper currency and shipping",
+            "Agencies that build, then disappear",
+            "Poor search visibility and product data",
+        ],
+        "approach": [
+            ("Plan", "We define goals, customer journeys, catalogue structure and integrations."),
+            ("Build", "Design, development, data migration and integrations, with testing throughout."),
+            ("Grow", "Hosting, optimisation, SEO, conversion testing and AI-powered content."),
+        ],
+        "tiers": [
+            ("Website", "Brochure & lead generation", ["Custom design", "CMS for your team", "SEO foundations", "Hosting & care plan"]),
+            ("Online Store", "Full e-commerce", ["Store build & migration", "Payments & multi-currency", "Shipping & stock integrations", "Product search & filters"]),
+            ("Commerce Platform", "Scale & automate", ["ERP / accounts integration", "Custom tools (e.g. part finders)", "AI product content", "Performance & conversion programme"]),
+        ],
+        "benefits": [
+            ("Fast by default", "Performance-first builds that load quickly on mobile."),
+            ("Global selling", "Multi-currency pricing, tax and international shipping."),
+            ("Integrations", "Connections to stock, accounts, shipping, CRM and marketplaces."),
+            ("Custom tools", "Product finders, configurators and bundle builders."),
+            ("AI content", "Product descriptions and SEO at catalogue scale."),
+            ("Ongoing care", "Hosting, security updates and monthly improvements."),
+        ],
+        "proof": "We built and run RC Shopper, including its spares finder and setup bundles, and RC Kitout, a worldwide store with local-currency pricing. Both run on Karat IT infrastructure.",
+        "faqs": [
+            ("Which platforms do you build on?", "We recommend the platform to fit your needs, from hosted platforms such as Shopify to custom and open-source stacks."),
+            ("Can you migrate our existing store?", "Yes. We move products, customers, orders and SEO redirects with a planned launch."),
+            ("Do you offer ongoing support?", "Yes. Every build includes a care plan option for hosting, updates and improvements."),
+        ],
+        "related": ["ai-services", "cloud-hosting", "cyber-security"],
+        "cat": "commerce",
+    },
+]
+BY_SLUG = {s["slug"]: s for s in SERVICES}
+e = html.escape
+
+
+# ---------------------------------------------------------------- layout
+def header(r):
+    items = "".join(
+        f'<a href="{r}services/{s["slug"]}.html"><b>{e(s["title"])}</b><small>{e(s["summary"])}</small></a>'
+        for s in SERVICES
+    )
+    return f"""<!-- HEADER -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span>Managed IT · AI · Data Centre · E-commerce</span>
+    <nav aria-label="Utility">
+      <a href="{r}contact.html#support">Customer Support</a>
+      <a href="mailto:{SUPPORT}">{SUPPORT}</a>
+    </nav>
+  </div>
+</div>
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a class="brand" href="{r}index.html" aria-label="Karat IT home">
+      <img src="{r}assets/img/karat-logo.jpg" alt="" width="44" height="44">
+      <span>KARAT<b>IT</b></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="has-menu">
+        <a href="{r}services/index.html" class="has-menu__link">Services <span aria-hidden="true">▾</span></a>
+        <div class="mega">{items}<a class="mega__all" href="{r}services/index.html">View all services →</a></div>
+      </div>
+      <a href="{r}services/ai-services.html">AI</a>
+      <a href="{r}services/data-centre.html">Data Centre</a>
+      <a href="{r}index.html#portfolio">Our Brands</a>
+      <a href="{r}index.html#why">Why Karat</a>
+      <a href="{r}contact.html" class="btn btn--gold btn--sm">Contact us</a>
+    </nav>
+  </div>
+</header>
+<!-- /HEADER -->"""
+
+
+def footer(r):
+    svc = "".join(f'<a href="{r}services/{s["slug"]}.html">{e(s["short"])}</a>' for s in SERVICES)
+    return f"""<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <a class="brand" href="{r}index.html"><img src="{r}assets/img/karat-logo.jpg" alt="" width="40" height="40"><span>KARAT<b>IT</b></span></a>
+      <p>Managed IT, AI and data centre services. Part of the Karat group.</p>
+    </div>
+    <div><h4>Services</h4>{svc}</div>
+    <div><h4>Our brands</h4><a href="https://rcshopper.com/" target="_blank" rel="noopener">RC Shopper</a><a href="https://rckitout.com/" target="_blank" rel="noopener">RC Kitout</a><a href="{r}index.html#bim">BIM Drawings</a><a href="https://karatracing.com/" target="_blank" rel="noopener">Karat Racing</a></div>
+    <div><h4>Company</h4><a href="{r}index.html#why">About</a><a href="{r}contact.html">Contact</a><a href="{r}contact.html#support">Support</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+  <div class="container footer__legal">© <span id="year">2026</span> Karat IT. All rights reserved. · Company reg. no. [TBC] · VAT [TBC]</div>
+</footer>
+<!-- /FOOTER -->"""
+
+
+def page(title, desc, body, r):
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(title)} | Karat IT</title>
+  <meta name="description" content="{e(desc)}">
+  <link rel="icon" href="{r}assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{r}assets/css/style.css">
+</head>
+<body>
+{header(r)}
+<main>
+{body}
+</main>
+{footer(r)}
+<script src="{r}assets/js/main.js"></script>
+</body>
+</html>
+"""
+
+
+def topic_options(selected=None):
+    topics = [s["title"] for s in SERVICES] + ["BIM Drawings", "Free Security Assessment", "Existing customer support", "Partnerships", "Careers", "Other"]
+    return "".join(f'<option{" selected" if t == selected else ""}>{e(t)}</option>' for t in topics)
+
+
+def enquiry_form(selected=None, title="Send us an enquiry"):
+    return f"""<form class="form" id="contact-form">
+      <h3 class="form__full">{e(title)}</h3>
+      <label>Name *<input name="name" required autocomplete="name"></label>
+      <label>Email *<input type="email" name="email" required autocomplete="email"></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Company<input name="company" autocomplete="organization"></label>
+      <label class="form__full">Enquiry type
+        <select name="topic">{topic_options(selected)}</select>
+      </label>
+      <label class="form__full">How can we help? *<textarea name="message" rows="5" required></textarea></label>
+      <label class="form__check form__full"><input type="checkbox" name="consent" required> I agree to Karat IT contacting me about this enquiry. See our <a href="#">privacy policy</a>.</label>
+      <button class="btn btn--gold form__full" type="submit">Send enquiry</button>
+      <p class="form__msg form__full" role="status" aria-live="polite"></p>
+    </form>"""
+
+
+def service_page(s):
+    r = "../"
+    intro = "".join(f"<p>{e(p)}</p>" for p in s["intro"])
+    pains = "".join(f"<li>{e(p)}</li>" for p in s["pains"])
+    steps = "".join(
+        f'<li><span>0{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(s["approach"], 1)
+    )
+    tiers = "".join(
+        f'<article class="tier{" tier--featured" if i == 1 else ""}">'
+        f'{"<span class=tier__badge>Most popular</span>" if i == 1 else ""}'
+        f'<h3>{e(n)}</h3><p class="tier__sub">{e(sub)}</p><ul class="ticks">'
+        + "".join(f"<li>{e(f)}</li>" for f in feats)
+        + f'</ul><a class="btn {"btn--gold" if i == 1 else "btn--ghost"}" href="{r}contact.html?topic={e(s["title"])}">Get a quote</a></article>'
+        for i, (n, sub, feats) in enumerate(s["tiers"])
+    )
+    benefits = "".join(
+        f'<article class="card"><div class="card__icon">{s["icon"]}</div><h3>{e(t)}</h3><p>{e(d)}</p></article>'
+        for t, d in s["benefits"]
+    )
+    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in s["faqs"])
+    related = "".join(
+        f'<a class="card" href="{BY_SLUG[x]["slug"]}.html"><div class="card__icon">{BY_SLUG[x]["icon"]}</div>'
+        f'<h3>{e(BY_SLUG[x]["title"])}</h3><p>{e(BY_SLUG[x]["summary"])}</p><span class="link">Learn more →</span></a>'
+        for x in s["related"]
+    )
+    body = f"""
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{r}index.html">Home</a> / <a href="index.html">Services</a> / <span>{e(s["title"])}</span></nav>
+    <p class="eyebrow">{e(s["title"])}</p>
+    <h1>{e(s["headline"])}</h1>
+    <p class="lead">{e(s["summary"])}</p>
+    <div class="hero__cta"><a class="btn btn--gold" href="{r}contact.html?topic={e(s["title"])}">Speak to our team</a><a class="btn btn--ghost" href="#plans">See plans</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split__inner split__inner--top">
+    <div class="prose">{intro}</div>
+    <div class="panel">
+      <h3 class="panel__title">Sound familiar?</h3>
+      <ul class="crosses">{pains}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">Our approach</p><h2>How we work</h2></div>
+    <ol class="priorities priorities--3">{steps}</ol>
+  </div>
+</section>
+
+<section class="section" id="plans">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">Service options</p><h2>Choose the level that fits</h2><p>Every plan is tailored after a free discovery call. Pricing is fixed and agreed up front.</p></div>
+    <div class="tiers">{tiers}</div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">What's included</p><h2>Capabilities</h2></div>
+    <div class="cards">{benefits}</div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="container proof__inner">
+    <img src="{r}assets/img/karat-logo.jpg" alt="" width="72" height="72">
+    <div><p class="eyebrow">Proven on our own brands</p><p class="proof__text">{e(s["proof"])}</p></div>
+    <a class="btn btn--ghost" href="{r}index.html#portfolio">See our brands</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq">
+    <div class="section__head"><p class="eyebrow">FAQs</p><h2>Common questions</h2></div>
+    <div class="faq__list">{faqs}</div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">Related services</p><h2>You may also need</h2></div>
+    <div class="cards cards--3">{related}</div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div><h2>Ready to talk about {e(s["short"].lower() if s["short"] != "AI Services" else "AI")}?</h2><p>Book a free, no-obligation discovery call with a Karat IT engineer.</p></div>
+    <a class="btn btn--gold" href="{r}contact.html?topic={e(s["title"])}">Speak to our team</a>
+  </div>
+</section>
+"""
+    return page(s["title"], s["summary"], body, r)
+
+
+def services_index():
+    r = "../"
+    cards = "".join(
+        f'<a class="card" href="{s["slug"]}.html"><div class="card__icon">{s["icon"]}</div><h3>{e(s["title"])}</h3>'
+        f'<p>{e(s["summary"])}</p><span class="link">Learn more →</span></a>'
+        for s in SERVICES
+    )
+    body = f"""
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{r}index.html">Home</a> / <span>Services</span></nav>
+    <p class="eyebrow">Solutions &amp; Services</p>
+    <h1>Everything your business runs on</h1>
+    <p class="lead">Managed IT, AI, data centre, cloud, security, networking and e-commerce, from one accountable partner.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container"><div class="cards cards--3">{cards}</div></div>
+</section>
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div><h2>Not sure where to start?</h2><p>Tell us your challenge and we'll recommend the right mix.</p></div>
+    <a class="btn btn--gold" href="{r}contact.html">Contact us</a>
+  </div>
+</section>
+"""
+    return page("Services", "Karat IT services: managed IT, AI, data centre, cloud, cyber security, networking and e-commerce.", body, r)
+
+
+def contact_page():
+    r = ""
+    body = f"""
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Contact us</span></nav>
+    <p class="eyebrow">Contact us</p>
+    <h1>Let's talk about your <span class="gold-text">technology.</span></h1>
+    <p class="lead">Whether you're planning a project, need support or just have a question, the right person at Karat IT will get back to you within one working day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="routes">
+      <article class="route">
+        <div class="card__icon">◆</div>
+        <h3>New business &amp; sales</h3>
+        <p>Talk to us about managed IT, AI, data centre, cloud or e-commerce projects.</p>
+        <a class="link" href="mailto:{SALES}">{SALES}</a>
+        <p class="route__meta">Mon–Fri, 9:00–17:30 (UK)</p>
+      </article>
+      <article class="route" id="support">
+        <div class="card__icon">●</div>
+        <h3>Existing customer support</h3>
+        <p>Raise a ticket with our service desk. Managed customers with 24/7 cover should use their priority line.</p>
+        <a class="link" href="mailto:{SUPPORT}">{SUPPORT}</a>
+        <p class="route__meta">Service desk: Mon–Fri, 8:00–18:00 · 24/7 for P1 incidents on eligible plans</p>
+      </article>
+      <article class="route">
+        <div class="card__icon">▲</div>
+        <h3>Free security assessment</h3>
+        <p>Get a no-obligation review of your security posture and a prioritised action plan.</p>
+        <a class="link" href="contact.html?topic=Free%20Security%20Assessment#contact-form">Request an assessment →</a>
+        <p class="route__meta">Report delivered within 10 working days</p>
+      </article>
+      <article class="route">
+        <div class="card__icon">■</div>
+        <h3>Partners, press &amp; careers</h3>
+        <p>Vendors, media enquiries and people who'd like to join the team.</p>
+        <a class="link" href="contact.html?topic=Partnerships#contact-form">Get in touch →</a>
+        <p class="route__meta">We reply to all genuine enquiries</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container split__inner split__inner--top">
+    <div>
+      <p class="eyebrow">Enquiry form</p>
+      <h2>Tell us what you need</h2>
+      <p class="muted">Share a little about your organisation and what you're trying to achieve. The more detail you give, the more useful our first conversation will be.</p>
+      <ul class="ticks">
+        <li>Reply within one working day</li>
+        <li>Free discovery call with an engineer, not a salesperson</li>
+        <li>Fixed, transparent quote</li>
+      </ul>
+      <div class="office">
+        <h3>Karat IT</h3>
+        <p>[Office address line 1]<br>[Town, Postcode]<br>United Kingdom</p>
+        <p><b>Phone:</b> [Add phone number]<br><b>Email:</b> <a href="mailto:{SALES}">{SALES}</a></p>
+      </div>
+    </div>
+    {enquiry_form()}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq">
+    <div class="section__head"><p class="eyebrow">Before you get in touch</p><h2>Quick answers</h2></div>
+    <div class="faq__list">
+      <details><summary>How quickly will you respond?</summary><p>We aim to reply to all enquiries within one working day. Support tickets are handled according to the priority and SLA on your plan.</p></details>
+      <details><summary>Do you work with small businesses?</summary><p>Yes. We work with organisations from a handful of users to multi-site businesses, and our plans scale with you.</p></details>
+      <details><summary>Which areas do you cover?</summary><p>We support clients remotely across the UK, with on-site services available by arrangement.</p></details>
+      <details><summary>I'm an existing customer. How do I log a ticket?</summary><p>Email <a href="mailto:{SUPPORT}">{SUPPORT}</a>. A ticket is created automatically and you'll receive a reference number.</p></details>
+    </div>
+  </div>
+</section>
+"""
+    return page("Contact us", "Contact Karat IT for sales, support, a free security assessment, partnerships or careers.", body, r)
+
+
+def main():
+    (ROOT / "services").mkdir(exist_ok=True)
+    for s in SERVICES:
+        (ROOT / "services" / f"{s['slug']}.html").write_text(service_page(s))
+    (ROOT / "services" / "index.html").write_text(services_index())
+    (ROOT / "contact.html").write_text(contact_page())
+
+    # Keep homepage header/footer in sync
+    idx = ROOT / "index.html"
+    src = idx.read_text()
+    src = re.sub(r"<!-- HEADER -->.*?<!-- /HEADER -->", lambda _: header(""), src, flags=re.S)
+    src = re.sub(r"<!-- FOOTER -->.*?<!-- /FOOTER -->", lambda _: footer(""), src, flags=re.S)
+    idx.write_text(src)
+    print(f"Built {len(SERVICES)} service pages, services/index.html and contact.html")
+
+
+if __name__ == "__main__":
+    main()

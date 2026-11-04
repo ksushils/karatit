@@ -15,6 +15,7 @@
   const video = document.querySelector('.hero__video');
   const vbtn = document.querySelector('.video-toggle');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (video && vbtn) {
   if (reduce) video.pause();
   const syncBtn = () => {
     vbtn.textContent = video.paused ? '▶' : '❚❚';
@@ -24,6 +25,7 @@
   video.addEventListener('play', syncBtn);
   video.addEventListener('pause', syncBtn);
   syncBtn();
+  }
 
   // Service filters
   const buttons = document.querySelectorAll('.filters button');
@@ -35,7 +37,7 @@
   }));
 
   // Reveal on scroll
-  const revealEls = document.querySelectorAll('.section__head, .priorities li, .card, .brand-card, .panel, .industries li, .form');
+  const revealEls = document.querySelectorAll('.section__head, .priorities li, .card, .brand-card, .panel, .industries li, .form, .tier, .route, .faq details');
   revealEls.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
@@ -62,13 +64,23 @@
 
   // Contact form (draft: no backend yet — opens mail client)
   const form = document.getElementById('contact-form');
+  if (form) {
+  // Pre-select enquiry type from ?topic=
+  const topic = new URLSearchParams(location.search).get('topic');
+  const sel = form.querySelector('select[name="topic"]');
+  if (topic && sel) {
+    const opt = [...sel.options].find((o) => o.text.toLowerCase() === topic.toLowerCase());
+    if (opt) sel.value = opt.value;
+  }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('company')}\nTopic: ${d.get('topic')}\n\n${d.get('message')}`;
+    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone') || ''}\nCompany: ${d.get('company')}\nTopic: ${d.get('topic')}\n\n${d.get('message')}`;
     window.location.href = `mailto:hello@karatit.co.uk?subject=${encodeURIComponent('Website enquiry: ' + d.get('topic'))}&body=${encodeURIComponent(body)}`;
     form.querySelector('.form__msg').textContent = 'Thanks! Your email app should open to send the enquiry.';
   });
+  }
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 })();

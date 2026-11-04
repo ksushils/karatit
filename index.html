@@ -13,20 +13,19 @@
 </head>
 <body>
 
-<!-- Top bar (Softcat-style utility strip) -->
+<!-- HEADER -->
 <div class="topbar">
   <div class="container topbar__inner">
     <span>Managed IT · AI · Data Centre · E-commerce</span>
     <nav aria-label="Utility">
-      <a href="#support">Customer Support</a>
+      <a href="contact.html#support">Customer Support</a>
       <a href="mailto:support@karatit.co.uk">support@karatit.co.uk</a>
     </nav>
   </div>
 </div>
-
 <header class="header" id="top">
   <div class="container header__inner">
-    <a class="brand" href="#top" aria-label="Karat IT home">
+    <a class="brand" href="index.html" aria-label="Karat IT home">
       <img src="assets/img/karat-logo.jpg" alt="" width="44" height="44">
       <span>KARAT<b>IT</b></span>
     </a>
@@ -34,15 +33,19 @@
       <span></span><span></span><span></span>
     </button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#ai">AI</a>
-      <a href="#datacentre">Data Centre</a>
-      <a href="#portfolio">Our Brands</a>
-      <a href="#why">Why Karat</a>
-      <a href="#contact" class="btn btn--gold btn--sm">Talk to us</a>
+      <div class="has-menu">
+        <a href="services/index.html" class="has-menu__link">Services <span aria-hidden="true">▾</span></a>
+        <div class="mega"><a href="services/managed-it.html"><b>Managed IT &amp; Helpdesk</b><small>Device management, user support and IT lifecycle for a fixed monthly fee.</small></a><a href="services/ai-services.html"><b>AI Services</b><small>AI agents, private assistants, document intelligence and data analytics.</small></a><a href="services/data-centre.html"><b>Data Centre Services</b><small>Colocation, dedicated servers and full-stack data centre management.</small></a><a href="services/cloud-hosting.html"><b>Cloud, Hosting &amp; Backup</b><small>Hybrid and public cloud, web hosting, backup and disaster recovery.</small></a><a href="services/cyber-security.html"><b>Cyber Security</b><small>Endpoint, identity, email and network security, with a free assessment.</small></a><a href="services/networking.html"><b>Networking &amp; Connectivity</b><small>Office, workshop and site networks, Wi-Fi, VPN and SD-WAN.</small></a><a href="services/ecommerce-web.html"><b>E-commerce &amp; Web Development</b><small>Online stores, websites, web apps and integrations, proven on our own brands.</small></a><a class="mega__all" href="services/index.html">View all services →</a></div>
+      </div>
+      <a href="services/ai-services.html">AI</a>
+      <a href="services/data-centre.html">Data Centre</a>
+      <a href="index.html#portfolio">Our Brands</a>
+      <a href="index.html#why">Why Karat</a>
+      <a href="contact.html" class="btn btn--gold btn--sm">Contact us</a>
     </nav>
   </div>
 </header>
+<!-- /HEADER -->
 
 <main>
 
@@ -58,8 +61,8 @@
     <h1>IT, AI &amp; infrastructure<br><span class="gold-text">engineered to perform.</span></h1>
     <p class="lead">We run the platforms, data centres and AI behind real businesses — from e-commerce stores and engineering drawing services to a motorsport team. Precision engineering, applied to IT.</p>
     <div class="hero__cta">
-      <a href="#contact" class="btn btn--gold">Start a project</a>
-      <a href="#services" class="btn btn--ghost">Explore our services</a>
+      <a href="contact.html" class="btn btn--gold">Start a project</a>
+      <a href="services/index.html" class="btn btn--ghost">Explore our services</a>
     </div>
     <ul class="hero__badges">
       <li>24/7 monitoring</li>
@@ -115,18 +118,18 @@
       <button data-filter="security">Security</button>
     </div>
     <div class="cards">
-      <article class="card" data-cat="ai"><div class="card__icon">◆</div><h3>AI Agents &amp; Automation</h3><p>AI agents that handle support tickets, order queries, stock updates and back-office workflows.</p></article>
-      <article class="card" data-cat="ai"><div class="card__icon">◆</div><h3>Custom LLM &amp; RAG</h3><p>Private assistants trained on your own documents, catalogues and knowledge base, with your data kept under your control.</p></article>
-      <article class="card" data-cat="ai"><div class="card__icon">◆</div><h3>Data &amp; Analytics</h3><p>Dashboards, forecasting and telemetry pipelines turning raw data into decisions.</p></article>
-      <article class="card" data-cat="infra"><div class="card__icon">▣</div><h3>Data Centre Management</h3><p>Rack, power, cooling, compute and storage managed and monitored around the clock.</p></article>
-      <article class="card" data-cat="infra"><div class="card__icon">▣</div><h3>Hybrid &amp; Private Cloud</h3><p>Virtualisation, private cloud and public cloud integration with predictable costs.</p></article>
-      <article class="card" data-cat="infra"><div class="card__icon">▣</div><h3>Backup &amp; Disaster Recovery</h3><p>Immutable backups, off-site replication and tested recovery plans.</p></article>
-      <article class="card" data-cat="managed"><div class="card__icon">●</div><h3>Managed IT &amp; Helpdesk</h3><p>Device management, user support, onboarding and IT lifecycle, all at a fixed monthly fee.</p></article>
-      <article class="card" data-cat="managed"><div class="card__icon">●</div><h3>Networking &amp; Connectivity</h3><p>Office, workshop and site networks, Wi-Fi, VPN and SD-WAN, designed and supported.</p></article>
-      <article class="card" data-cat="commerce"><div class="card__icon">■</div><h3>E-commerce Platforms</h3><p>Store builds, multi-currency, payments, integrations and hosting, proven on our own retail brands.</p></article>
-      <article class="card" data-cat="commerce"><div class="card__icon">■</div><h3>Web &amp; App Development</h3><p>Fast, modern websites and web apps, plus the APIs and integrations behind them.</p></article>
-      <article class="card" data-cat="security"><div class="card__icon">▲</div><h3>Cyber Security</h3><p>Endpoint protection, identity, MFA, email security and vulnerability management.</p></article>
-      <article class="card" data-cat="security"><div class="card__icon">▲</div><h3>Free Security Assessment</h3><p>A no-obligation review of your security posture with a prioritised action plan.</p></article>
+      <a class="card" href="services/ai-services.html" data-cat="ai"><div class="card__icon">◆</div><h3>AI Agents &amp; Automation</h3><p>AI agents that handle support tickets, order queries, stock updates and back-office workflows.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/ai-services.html" data-cat="ai"><div class="card__icon">◆</div><h3>Custom LLM &amp; RAG</h3><p>Private assistants trained on your own documents, catalogues and knowledge base, with your data kept under your control.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/ai-services.html" data-cat="ai"><div class="card__icon">◆</div><h3>Data &amp; Analytics</h3><p>Dashboards, forecasting and telemetry pipelines turning raw data into decisions.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/data-centre.html" data-cat="infra"><div class="card__icon">▣</div><h3>Data Centre Management</h3><p>Rack, power, cooling, compute and storage managed and monitored around the clock.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/cloud-hosting.html" data-cat="infra"><div class="card__icon">▣</div><h3>Hybrid &amp; Private Cloud</h3><p>Virtualisation, private cloud and public cloud integration with predictable costs.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/cloud-hosting.html" data-cat="infra"><div class="card__icon">▣</div><h3>Backup &amp; Disaster Recovery</h3><p>Immutable backups, off-site replication and tested recovery plans.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/managed-it.html" data-cat="managed"><div class="card__icon">●</div><h3>Managed IT &amp; Helpdesk</h3><p>Device management, user support, onboarding and IT lifecycle, all at a fixed monthly fee.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/networking.html" data-cat="managed"><div class="card__icon">●</div><h3>Networking &amp; Connectivity</h3><p>Office, workshop and site networks, Wi-Fi, VPN and SD-WAN, designed and supported.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/ecommerce-web.html" data-cat="commerce"><div class="card__icon">■</div><h3>E-commerce Platforms</h3><p>Store builds, multi-currency, payments, integrations and hosting, proven on our own retail brands.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/ecommerce-web.html" data-cat="commerce"><div class="card__icon">■</div><h3>Web &amp; App Development</h3><p>Fast, modern websites and web apps, plus the APIs and integrations behind them.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/cyber-security.html" data-cat="security"><div class="card__icon">▲</div><h3>Cyber Security</h3><p>Endpoint protection, identity, MFA, email security and vulnerability management.</p><span class="link">Learn more →</span></a>
+      <a class="card" href="services/cyber-security.html" data-cat="security"><div class="card__icon">▲</div><h3>Free Security Assessment</h3><p>A no-obligation review of your security posture with a prioritised action plan.</p><span class="link">Learn more →</span></a>
     </div>
   </div>
 </section>
@@ -145,7 +148,7 @@
         <li><b>Vision AI</b> for product imagery and quality checks</li>
         <li><b>AI readiness workshops</b>, data governance and secure deployment</li>
       </ul>
-      <a href="#contact" class="btn btn--gold">Book an AI workshop</a>
+      <a href="services/ai-services.html" class="btn btn--gold">Explore AI services</a>
     </div>
     <div class="panel">
       <div class="panel__row"><span>Ticket auto-resolution</span><b>↑ faster</b></div>
@@ -176,7 +179,7 @@
         <li>GPU-ready capacity for AI inference and training</li>
         <li>Hardware lifecycle: procurement, install, refresh and secure disposal</li>
       </ul>
-      <a href="#contact" class="btn btn--ghost">Discuss hosting</a>
+      <a href="services/data-centre.html" class="btn btn--ghost">Data centre services</a>
     </div>
   </div>
 </section>
@@ -222,7 +225,7 @@
         <p class="brand-card__strap">Building Information Modelling, drawn with precision.</p>
         <p>BIM modelling and drawing services for architects, contractors and MEP engineers. Services include Revit modelling, scan-to-BIM, CAD-to-BIM conversion, clash detection, and construction and as-built drawings.</p>
         <p class="brand-card__we"><b>Karat IT delivers:</b> high-performance render and storage infrastructure, secure file exchange and AI-assisted drawing workflows.</p>
-        <a href="#contact" class="link">Enquire about BIM →</a>
+        <a href="contact.html?topic=BIM%20Drawings" class="link">Enquire about BIM →</a>
       </article>
       <article class="brand-card">
         <div class="brand-card__tag">Motorsport</div>
@@ -257,16 +260,17 @@
       <p class="eyebrow">Get in touch</p>
       <h2>Let's build something <span class="gold-text">worth its weight.</span></h2>
       <p>Tell us what you're working on, whether that's a managed IT contract, an AI pilot, hosting in our data centre or a new e-commerce platform. An engineer will get back to you within one working day.</p>
-      <ul class="contact__list" id="support">
+      <ul class="contact__list">
         <li><b>Sales</b> <a href="mailto:hello@karatit.co.uk">hello@karatit.co.uk</a></li>
         <li><b>Support</b> <a href="mailto:support@karatit.co.uk">support@karatit.co.uk</a></li>
       </ul>
+      <p><a class="link" href="contact.html">All contact options →</a></p>
     </div>
     <form class="form" id="contact-form">
       <label>Name<input name="name" required autocomplete="name"></label>
       <label>Email<input type="email" name="email" required autocomplete="email"></label>
       <label>Company<input name="company" autocomplete="organization"></label>
-      <label>Interested in
+      <label class="form__full">Interested in
         <select name="topic">
           <option>Managed IT</option><option>AI Services</option><option>Data Centre / Hosting</option>
           <option>E-commerce</option><option>BIM Drawings</option><option>Cyber Security</option><option>Other</option>
@@ -281,18 +285,20 @@
 
 </main>
 
+<!-- FOOTER -->
 <footer class="footer">
   <div class="container footer__inner">
     <div>
-      <a class="brand" href="#top"><img src="assets/img/karat-logo.jpg" alt="" width="40" height="40"><span>KARAT<b>IT</b></span></a>
+      <a class="brand" href="index.html"><img src="assets/img/karat-logo.jpg" alt="" width="40" height="40"><span>KARAT<b>IT</b></span></a>
       <p>Managed IT, AI and data centre services. Part of the Karat group.</p>
     </div>
-    <div><h4>Services</h4><a href="#services">Managed IT</a><a href="#ai">AI Services</a><a href="#datacentre">Data Centre</a><a href="#services">Cyber Security</a></div>
-    <div><h4>Our brands</h4><a href="https://rcshopper.com/" target="_blank" rel="noopener">RC Shopper</a><a href="https://rckitout.com/" target="_blank" rel="noopener">RC Kitout</a><a href="#bim">BIM Drawings</a><a href="https://karatracing.com/" target="_blank" rel="noopener">Karat Racing</a></div>
-    <div><h4>Company</h4><a href="#why">About</a><a href="#contact">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+    <div><h4>Services</h4><a href="services/managed-it.html">Managed IT</a><a href="services/ai-services.html">AI Services</a><a href="services/data-centre.html">Data Centre</a><a href="services/cloud-hosting.html">Cloud &amp; Backup</a><a href="services/cyber-security.html">Cyber Security</a><a href="services/networking.html">Networking</a><a href="services/ecommerce-web.html">E-commerce &amp; Web</a></div>
+    <div><h4>Our brands</h4><a href="https://rcshopper.com/" target="_blank" rel="noopener">RC Shopper</a><a href="https://rckitout.com/" target="_blank" rel="noopener">RC Kitout</a><a href="index.html#bim">BIM Drawings</a><a href="https://karatracing.com/" target="_blank" rel="noopener">Karat Racing</a></div>
+    <div><h4>Company</h4><a href="index.html#why">About</a><a href="contact.html">Contact</a><a href="contact.html#support">Support</a><a href="#">Privacy</a><a href="#">Terms</a></div>
   </div>
   <div class="container footer__legal">© <span id="year">2026</span> Karat IT. All rights reserved. · Company reg. no. [TBC] · VAT [TBC]</div>
 </footer>
+<!-- /FOOTER -->
 
 <script src="assets/js/main.js"></script>
 </body>
