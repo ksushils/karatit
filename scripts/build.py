@@ -10,8 +10,8 @@ import html
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-SALES = "hello@karatit.co.uk"
-SUPPORT = "support@karatit.co.uk"
+SALES = "hello@karatit.com"
+SUPPORT = "support@karatit.com"
 
 # ---------------------------------------------------------------- content
 SERVICES = [
@@ -574,6 +574,7 @@ def enquiry_form(selected=None, title="Send us an enquiry"):
         <select name="topic">{topic_options(selected)}</select>
       </label>
       <label class="form__full">How can we help? *<textarea name="message" rows="5" required></textarea></label>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="form__check form__full"><input type="checkbox" name="consent" required> I agree to Karat IT contacting me about this enquiry. See our <a href="#">privacy policy</a>.</label>
       <button class="btn btn--gold form__full" type="submit">Send enquiry</button>
       <p class="form__msg form__full" role="status" aria-live="polite"></p>

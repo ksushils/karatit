@@ -62,24 +62,210 @@
   }, { threshold: 0.5 });
   counters.forEach((c) => cio.observe(c));
 
-  // Contact form (draft: no backend yet — opens mail client)
+  // ---------------------------------------------------------------
+  // Enquiries: sent through FormSubmit (no server needed) to SALES_EMAIL.
+  // The first submission triggers a one-time activation email to that
+  // inbox, which must be confirmed before enquiries are delivered.
+  // If the service can't be reached, we fall back to the visitor's email app.
+  const SALES_EMAIL = 'hello@karatit.com';
+  const SUPPORT_EMAIL = 'support@karatit.com';
+  const ENDPOINT = `https://formsubmit.co/ajax/${SALES_EMAIL}`;
+  const BASE = (document.currentScript && document.currentScript.src || '').replace(/assets\/js\/main\.js.*$/, '');
+
+  const mailtoFallback = (data) => {
+    const body = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
+    window.location.href = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(data._subject || 'Website enquiry')}&body=${encodeURIComponent(body)}`;
+  };
+
+  async function sendEnquiry(data) {
+    const payload = { ...data, page: location.href, _template: 'table', _captcha: 'false' };
+    if (data.email) payload._replyto = data.email;
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || `HTTP ${res.status}`);
+    return json;
+  }
+  window.KaratEnquiry = { sendEnquiry, SALES_EMAIL, SUPPORT_EMAIL };
+
   const form = document.getElementById('contact-form');
   if (form) {
-  // Pre-select enquiry type from ?topic=
-  const topic = new URLSearchParams(location.search).get('topic');
-  const sel = form.querySelector('select[name="topic"]');
-  if (topic && sel) {
-    const opt = [...sel.options].find((o) => o.text.toLowerCase() === topic.toLowerCase());
-    if (opt) sel.value = opt.value;
+    // Pre-select enquiry type from ?topic=
+    const topic = new URLSearchParams(location.search).get('topic');
+    const sel = form.querySelector('select[name="topic"]');
+    if (topic && sel) {
+      const opt = [...sel.options].find((o) => o.text.toLowerCase() === topic.toLowerCase());
+      if (opt) sel.value = opt.value;
+    }
+    const msg = form.querySelector('.form__msg');
+    const btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const d = Object.fromEntries(new FormData(form).entries());
+      if (d._honey) return; // bot
+      delete d._honey;
+      if (d.consent) d.consent = 'Yes';
+      d._subject = `Website enquiry: ${d.topic || 'General'} (${d.name})`;
+      btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
+      try {
+        await sendEnquiry(d);
+        form.reset();
+        msg.textContent = "Thanks, your enquiry has been sent. We'll reply within one working day.";
+      } catch (err) {
+        msg.innerHTML = `Sorry, we couldn't send that just now. Please email <a href="mailto:${SALES_EMAIL}">${SALES_EMAIL}</a>. Opening your email app…`;
+        mailtoFallback(d);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send enquiry';
+      }
+    });
   }
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone') || ''}\nCompany: ${d.get('company')}\nTopic: ${d.get('topic')}\n\n${d.get('message')}`;
-    window.location.href = `mailto:hello@karatit.co.uk?subject=${encodeURIComponent('Website enquiry: ' + d.get('topic'))}&body=${encodeURIComponent(body)}`;
-    form.querySelector('.form__msg').textContent = 'Thanks! Your email app should open to send the enquiry.';
-  });
+
+  // ---------------------------------------------------------------
+  // Karat Assistant: a guided chat widget for FAQs and enquiries.
+  const KB = [
+    { k: ['whatsapp', 'chatbot', 'chat bot', 'bot'], a: 'We build AI chatbots on the official WhatsApp Business Platform for 24/7 sales, support and bookings, with hand-over to your team.', url: 'services/whatsapp-chatbots.html' },
+    { k: ['order', 'ordering', 'restaurant', 'takeaway', 'basket'], a: 'Our WhatsApp Ordering System lets customers browse, order and pay inside WhatsApp, synced with your store and stock.', url: 'services/whatsapp-ordering.html' },
+    { k: ['marketplace', 'amazon', 'ebay', 'vendor', 'multi-vendor', 'seller'], a: 'We build multi-vendor marketplaces and connect stores to Amazon, eBay and more, all managed from one stock list.', url: 'services/marketplace.html' },
+    { k: ['ai', 'artificial', 'llm', 'rag', 'automation', 'agent', 'gpt'], a: 'Our AI Solutions cover AI agents, private knowledge assistants, document/OCR intelligence, vision AI and analytics.', url: 'services/ai-services.html' },
+    { k: ['data centre', 'data center', 'datacenter', 'server', 'colocation', 'gpu', 'rack'], a: 'We manage our own data centre: colocation, dedicated servers, private cloud and GPU-ready capacity, monitored 24/7.', url: 'services/data-centre.html' },
+    { k: ['cloud', 'hosting', 'backup', 'disaster', 'aws', 'azure'], a: 'We design and manage hybrid cloud, web hosting, and immutable backup with tested disaster recovery.', url: 'services/cloud-hosting.html' },
+    { k: ['security', 'cyber', 'phishing', 'mfa', 'ransomware', 'cyber essentials'], a: 'Cyber Security covers endpoint, identity, email and network protection, and starts with a free security assessment.', url: 'services/cyber-security.html' },
+    { k: ['network', 'wifi', 'wi-fi', 'vpn', 'sd-wan', 'broadband', 'internet'], a: 'We design, install and manage office, warehouse and event networks, including Wi-Fi, VPN and SD-WAN.', url: 'services/networking.html' },
+    { k: ['shop', 'store', 'ecommerce', 'e-commerce', 'website', 'web', 'shopify', 'app'], a: 'We build and run e-commerce stores, websites and web apps. We run our own stores, RC Shopper and RC Kitout.', url: 'services/ecommerce-web.html' },
+    { k: ['managed', 'helpdesk', 'help desk', 'it support', 'laptop', 'microsoft 365', 'office 365'], a: 'Managed IT & Helpdesk gives you proactive support, patching and device management for a fixed monthly fee.', url: 'services/managed-it.html' },
+    { k: ['rc shopper', 'rc kitout', 'bim', 'karat racing', 'group', 'brands', 'companies'], a: 'Karat IT is the parent company of the Karat group (RC Shopper, RC Kitout, BIM Drawings and Karat Racing), and runs technology for all of them.', url: 'index.html#group' },
+    { k: ['price', 'pricing', 'cost', 'quote', 'how much'], a: 'Pricing depends on scope. Every plan gets a fixed quote after a free discovery call. Leave your details and we will send one.', lead: true },
+    { k: ['support', 'ticket', 'problem', 'issue', 'broken', 'down'], a: `Existing customers can email ${SUPPORT_EMAIL} to raise a ticket. Or leave a message here and we will pass it on.`, lead: true },
+  ];
+  const QUICK = ['WhatsApp solutions', 'AI solutions', 'Marketplaces', 'Get a quote', 'Support'];
+
+  function initChat() {
+    const root = document.createElement('div');
+    root.className = 'kchat';
+    root.innerHTML = `
+      <button class="kchat__fab" aria-expanded="false" aria-controls="kchat-panel" aria-label="Chat with Karat IT">
+        <span class="kchat__fab-icon" aria-hidden="true">💬</span><span class="kchat__fab-label">Chat with us</span>
+      </button>
+      <section class="kchat__panel" id="kchat-panel" role="dialog" aria-label="Karat IT assistant" hidden>
+        <header class="kchat__head">
+          <img src="${BASE}assets/img/karat-logo.jpg" alt="" width="34" height="34">
+          <div><b>Karat Assistant</b><small>Typically replies instantly</small></div>
+          <button class="kchat__close" aria-label="Close chat">✕</button>
+        </header>
+        <div class="kchat__log" aria-live="polite"></div>
+        <div class="kchat__quick"></div>
+        <form class="kchat__input" autocomplete="off">
+          <input name="q" placeholder="Type your question…" aria-label="Message" maxlength="1000">
+          <button type="submit" aria-label="Send">➤</button>
+        </form>
+      </section>`;
+    document.body.appendChild(root);
+    const fab = root.querySelector('.kchat__fab');
+    const panel = root.querySelector('.kchat__panel');
+    const log = root.querySelector('.kchat__log');
+    const quick = root.querySelector('.kchat__quick');
+    const input = root.querySelector('.kchat__input');
+    const field = input.querySelector('input');
+    let lead = null; // {step, data}
+    let started = false;
+
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const say = (html, who = 'bot') => {
+      const p = document.createElement('p');
+      p.className = `kchat__msg kchat__msg--${who}`;
+      p.innerHTML = html;
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+    };
+    const chips = (items) => {
+      quick.innerHTML = '';
+      items.forEach((t) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = t;
+        b.addEventListener('click', () => handle(t));
+        quick.appendChild(b);
+      });
+    };
+    const setOpen = (open) => {
+      panel.hidden = !open;
+      fab.setAttribute('aria-expanded', String(open));
+      root.classList.toggle('is-open', open);
+      if (open && !started) {
+        started = true;
+        say("Hi 👋 I'm the Karat Assistant. Ask me about our services, or leave a message and the team will get back to you within one working day.");
+        chips(QUICK);
+      }
+      if (open) setTimeout(() => field.focus(), 50);
+    };
+    fab.addEventListener('click', () => setOpen(panel.hidden));
+    root.querySelector('.kchat__close').addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+
+    const startLead = (topic) => {
+      lead = { step: 'name', data: { topic: topic || 'Chat enquiry' } };
+      say("Happy to help. What's your name?");
+      chips(['Cancel']);
+    };
+
+    async function leadStep(text) {
+      if (/^cancel$/i.test(text)) { lead = null; say('No problem. Anything else I can help with?'); chips(QUICK); return; }
+      const d = lead.data;
+      if (lead.step === 'name') { d.name = text; lead.step = 'email'; say(`Thanks ${esc(text)}. What's the best email address to reach you?`); return; }
+      if (lead.step === 'email') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) { say("That doesn't look like a valid email address. Could you check it?"); return; }
+        d.email = text; lead.step = 'message'; say('And how can we help? Tell us a little about what you need.'); return;
+      }
+      if (lead.step === 'message') {
+        d.message = text; lead.step = 'sending';
+        say('Sending your message…');
+        quick.innerHTML = '';
+        try {
+          await sendEnquiry({ ...d, source: 'Website chat', _subject: `Chat enquiry: ${d.topic} (${d.name})` });
+          say(`✅ Sent! The Karat IT team will reply to <b>${esc(d.email)}</b> within one working day.`);
+        } catch (err) {
+          say(`Sorry, I couldn't send that just now. Please email <a href="mailto:${SALES_EMAIL}?subject=${encodeURIComponent('Enquiry: ' + d.topic)}&body=${encodeURIComponent(d.message)}">${SALES_EMAIL}</a>. Your message is included.`);
+        }
+        lead = null;
+        chips(['Ask another question']);
+      }
+    }
+
+    function answer(text) {
+      const t = text.toLowerCase();
+      if (/^(get a quote|contact|talk to|speak to|leave a message|call me|book)/.test(t)) return startLead('Quote request');
+      if (/^support$/.test(t)) return startLead('Existing customer support');
+      if (/^(hi|hello|hey)\b/.test(t)) { say('Hello! What can I help you with today?'); chips(QUICK); return; }
+      if (t === 'ask another question') { say('Sure, what would you like to know?'); chips(QUICK); return; }
+      const alias = { 'whatsapp solutions': 'whatsapp', 'ai solutions': 'ai', marketplaces: 'marketplace' };
+      const q = ` ${(alias[t] || t).replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ')} `;
+      const hit = KB.map((e) => ({ e, s: e.k.filter((k) => q.includes(k.length <= 3 ? ` ${k} ` : k)).length })).sort((a, b) => b.s - a.s)[0];
+      if (hit && hit.s > 0) {
+        say(esc(hit.e.a) + (hit.e.url ? ` <a href="${BASE}${hit.e.url}">Learn more →</a>` : ''));
+        if (hit.e.lead) return startLead(hit.e.k.includes('support') ? 'Existing customer support' : 'Quote request');
+        say('Would you like the team to contact you about this?');
+        chips(['Yes, contact me', 'Ask another question']);
+        lastTopic = hit.e.url;
+        return;
+      }
+      if (/^yes/.test(t)) return startLead(lastTopic ? 'Enquiry from chat: ' + lastTopic.replace(/^.*\/|\.html.*$/g, '') : 'Chat enquiry');
+      say("I'm not sure about that one, but our team can help. Shall I take your details so someone gets back to you?");
+      chips(['Yes, contact me', 'Ask another question']);
+    }
+    let lastTopic = null;
+
+    function handle(text) {
+      text = text.trim();
+      if (!text) return;
+      say(esc(text), 'user');
+      if (lead && lead.step !== 'sending') leadStep(text); else if (!lead) answer(text);
+    }
+    input.addEventListener('submit', (e) => { e.preventDefault(); const v = field.value; field.value = ''; handle(v); });
   }
+  initChat();
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
