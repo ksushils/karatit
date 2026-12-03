@@ -13,10 +13,10 @@ Static site for Karat IT, the parent technology company of the Karat group. It m
 To preview, open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000.
 
 ## Placeholders to confirm
-- Create the `hello@karatit.com` and `support@karatit.com` mailboxes (or forwarders) in Hostinger, and confirm the one-time FormSubmit activation email sent to hello@ after the first enquiry
+- `support@karatit.com` (Hostinger alias) is the single address for sales, support and all website enquiries. Confirm the one-time FormSubmit activation email sent to it after the first enquiry
 - Company registration and VAT numbers in the footer
 - Stats figures and BIM Drawings details/URL
 - Office address and phone number on the contact page; data centre location and certifications (Data Centre FAQ)
 - Service tiers and response times on the contact page are suggested wording; adjust them to match your real SLAs
 - Accreditation logos (e.g. ISO 27001, Cyber Essentials) and customer case studies: add once available
-- Enquiries (contact form + chat assistant) are sent via FormSubmit to hello@karatit.com (see `assets/js/main.js`), falling back to the visitor's email app if it fails
+- Enquiries (contact form + chat assistant) are sent via FormSubmit to support@karatit.com (see `assets/js/main.js`), falling back to the visitor's email app if it fails

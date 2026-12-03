@@ -67,7 +67,7 @@
   // The first submission triggers a one-time activation email to that
   // inbox, which must be confirmed before enquiries are delivered.
   // If the service can't be reached, we fall back to the visitor's email app.
-  const SALES_EMAIL = 'hello@karatit.com';
+  const SALES_EMAIL = 'support@karatit.com';
   const SUPPORT_EMAIL = 'support@karatit.com';
   const ENDPOINT = `https://formsubmit.co/ajax/${SALES_EMAIL}`;
   const BASE = (document.currentScript && document.currentScript.src || '').replace(/assets\/js\/main\.js.*$/, '');

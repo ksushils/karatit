@@ -10,7 +10,7 @@ import html
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-SALES = "hello@karatit.com"
+SALES = "support@karatit.com"
 SUPPORT = "support@karatit.com"
 
 # ---------------------------------------------------------------- content
