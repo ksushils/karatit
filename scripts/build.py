@@ -4,12 +4,27 @@
 Run from the repo root:  python3 scripts/build.py
 Edit the SERVICES data below, then re-run. The shared header and footer are
 also written into index.html between the <!-- HEADER --> / <!-- FOOTER --> markers.
+
+style.css and main.js are linked as e.g. assets/js/main.js?v=<hash of the file>,
+on every page including index.html, so Cloudflare and browsers fetch a fresh copy
+whenever the file changes. Re-run this script after editing either file.
 """
 from pathlib import Path
+import hashlib
 import html
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
+VERSIONED_ASSETS = ("assets/css/style.css", "assets/js/main.js")
+
+
+def asset_url(rel, r=""):
+    """URL for a cached asset with a ?v= content hash (line endings normalised,
+    so Windows and Linux checkouts give the same hash)."""
+    data = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
+    return f"{r}{rel}?v={hashlib.sha256(data).hexdigest()[:10]}"
+
+
 SALES = "support@karatit.com"
 SUPPORT = "support@karatit.com"
 PHONE = "07885 856921"
@@ -549,7 +564,7 @@ def page(title, desc, body, r):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{r}assets/css/style.css">
+  <link rel="stylesheet" href="{asset_url('assets/css/style.css', r)}">
 </head>
 <body>
 {header(r)}
@@ -557,7 +572,7 @@ def page(title, desc, body, r):
 {body}
 </main>
 {footer(r)}
-<script src="{r}assets/js/main.js"></script>
+<script src="{asset_url('assets/js/main.js', r)}"></script>
 </body>
 </html>
 """
@@ -809,6 +824,8 @@ def main():
     src = idx.read_text()
     src = re.sub(r"<!-- HEADER -->.*?<!-- /HEADER -->", lambda _: header(""), src, flags=re.S)
     src = re.sub(r"<!-- FOOTER -->.*?<!-- /FOOTER -->", lambda _: footer(""), src, flags=re.S)
+    for rel in VERSIONED_ASSETS:
+        src = re.sub(rf'(?<=")({re.escape(rel)})(\?v=[0-9a-f]+)?(?=")', lambda _, rel=rel: asset_url(rel), src)
     idx.write_text(src)
     print(f"Built {len(SERVICES)} service pages, services/index.html and contact.html")
 
