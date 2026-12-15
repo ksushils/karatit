@@ -53,7 +53,7 @@
   }));
 
   // Reveal on scroll
-  const revealEls = document.querySelectorAll('.section__head, .priorities li, .card, .brand-card, .panel, .industries li, .form, .tier, .route, .faq details, .group__co, .shared, .phone');
+  const revealEls = document.querySelectorAll('.section__head, .priorities li, .card, .brand-card, .panel:not(.panel--float), .industries li, .form, .tier, .route, .faq details, .group__co, .shared, .phone, .collage, .media-stack, .photo-frame, .prodband__shot');
   revealEls.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });

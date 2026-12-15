@@ -669,6 +669,26 @@ for _s in SERVICES:
 for _slug, _prod in {"whatsapp-chatbots": "growcatch", "whatsapp-ordering": "growcatch", "data-centre": "karatcloud", "cloud-hosting": "karatcloud"}.items():
     next(x for x in SERVICES if x["slug"] == _slug)["product"] = _prod
 
+PHOTO = {"managed-it": "managed-it", "ai-services": "ai", "whatsapp-chatbots": "whatsapp-chatbots", "whatsapp-ordering": "whatsapp-ordering",
+         "marketplace": "marketplace", "data-centre": "data-centre", "cloud-hosting": "cloud", "cyber-security": "security",
+         "networking": "networking", "ecommerce-web": "ecommerce", "small-business-websites": "small-business",
+         "ai-video-studio": "video", "web-hosting-vps": "hosting"}
+SITE_SHOT = {"growcatch": "growcatch", "stillframe": "stillframe", "karatcloud": "karatcloud"}
+
+
+def photo(name, r, cls="", alt=""):
+    return f'<img class="{cls}" src="{r}assets/img/photos/{name}.webp" alt="{e(alt)}" loading="lazy" decoding="async">'
+
+
+def hero_bg(name, r):
+    return f' style="background-image: linear-gradient(90deg, rgba(2,6,23,.96) 0%, rgba(2,6,23,.82) 45%, rgba(2,6,23,.45) 100%), url(\'{r}assets/img/photos/{name}.webp\')"'
+
+
+def browser(shot, r, url):
+    host = url.split("//")[1].rstrip("/")
+    return (f'<div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>{e(host)}</span></div>'
+            f'<img src="{r}assets/img/sites/{shot}.webp" alt="Screenshot of {e(host)}" loading="lazy" decoding="async"></div>')
+
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 e = html.escape
 
@@ -834,8 +854,9 @@ def service_page(s):
 <section class="prodband">
   <div class="container prodband__inner">
     <div><p class="eyebrow">Powered by a Karat IT platform <em class="pill{" pill--live" if prod["status"] == "Live" else ""}">{e(prod["status"])}</em></p>
-    <h3>{e(prod["name"])}: {e(prod["tag"])}</h3><p>{e(prod["summary"])}</p><p class="prodband__price">{e(prod["price"])}</p></div>
-    <a class="btn btn--gold" href="{prod["url"]}" target="_blank" rel="noopener">Visit {e(prod["name"])} ↗</a>
+    <h3>{e(prod["name"])}: {e(prod["tag"])}</h3><p>{e(prod["summary"])}</p><p class="prodband__price">{e(prod["price"])}</p>
+    <a class="btn btn--gold" href="{prod["url"]}" target="_blank" rel="noopener">Visit {e(prod["name"])} ↗</a></div>
+    <a class="prodband__shot" href="{prod["url"]}" target="_blank" rel="noopener" aria-label="Visit {e(prod["name"])}">{browser(SITE_SHOT[prod["key"]], r, prod["url"])}</a>
   </div>
 </section>"""
     benefits = "".join(
@@ -844,12 +865,12 @@ def service_page(s):
     )
     faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in s["faqs"])
     related = "".join(
-        f'<a class="card" href="{BY_SLUG[x]["slug"]}.html"><div class="card__icon">{BY_SLUG[x]["icon"]}</div>'
+        f'<a class="card card--img" href="{BY_SLUG[x]["slug"]}.html">{photo(PHOTO[x], r, "card__img")}<div class="card__icon">{BY_SLUG[x]["icon"]}</div>'
         f'<h3>{e(BY_SLUG[x]["title"])}</h3><p>{e(BY_SLUG[x]["summary"])}</p><span class="link">Learn more →</span></a>'
         for x in s["related"]
     )
     body = f"""
-<section class="page-hero">
+<section class="page-hero"{hero_bg(PHOTO[s["slug"]], r)}>
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{r}index.html">Home</a> / <a href="index.html">Services</a> / <span>{e(s["title"])}</span></nav>
     <p class="eyebrow">{e(s["title"])}</p>
@@ -862,7 +883,7 @@ def service_page(s):
 
 <section class="section">
   <div class="container split__inner split__inner--top">
-    <div class="prose">{intro}</div>
+    <div class="prose">{intro}<figure class="photo-frame">{photo(PHOTO[s["slug"]], r, alt=s["title"])}</figure></div>
     <div class="panel">
       <h3 class="panel__title">Sound familiar?</h3>
       <ul class="crosses">{pains}</ul>
@@ -925,19 +946,19 @@ def service_page(s):
 
 def services_index():
     r = "../"
-    card = lambda s: (f'<a class="card" href="{s["slug"]}.html"><div class="card__icon">{s["icon"]}</div><h3>{e(s["title"])}</h3>'
+    card = lambda s: (f'<a class="card card--img" href="{s["slug"]}.html">{photo(PHOTO[s["slug"]], r, "card__img")}<div class="card__icon">{s["icon"]}</div><h3>{e(s["title"])}</h3>'
                       f'<p>{e(s["summary"])}</p><span class="link">Learn more →</span></a>')
     cards = "".join(
         f'<div class="svc-group"><h2>{e(label)}</h2><div class="cards cards--3">{"".join(card(x) for x in SERVICES if x["group"] == g)}</div></div>'
         for g, label in GROUPS
     )
     prods = "".join(
-        f'<a class="card prod-card" href="{x["url"]}" target="_blank" rel="noopener"><em class="pill{" pill--live" if x["status"] == "Live" else ""}">{e(x["status"])}</em>'
+        f'<a class="card prod-card" href="{x["url"]}" target="_blank" rel="noopener">{browser(SITE_SHOT[x["key"]], r, x["url"])}<em class="pill{" pill--live" if x["status"] == "Live" else ""}">{e(x["status"])}</em>'
         f'<h3>{e(x["name"])}</h3><p class="prod-card__tag">{e(x["tag"])}</p><p>{e(x["summary"])}</p><p class="prodband__price">{e(x["price"])}</p><span class="link">Visit {e(x["name"])} ↗</span></a>'
         for x in PRODUCTS
     )
     body = f"""
-<section class="page-hero">
+<section class="page-hero"{hero_bg("office", r)}>
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{r}index.html">Home</a> / <span>Services</span></nav>
     <p class="eyebrow">Solutions &amp; Services</p>
@@ -964,7 +985,7 @@ def services_index():
 def contact_page():
     r = ""
     body = f"""
-<section class="page-hero">
+<section class="page-hero"{hero_bg("handshake", r)}>
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Contact us</span></nav>
     <p class="eyebrow">Contact us</p>
@@ -1020,6 +1041,7 @@ def contact_page():
         <li>Fixed, transparent quote</li>
       </ul>
       <div class="office">
+        <figure class="office__img">{photo("team", r, alt="The Karat IT team at work")}</figure>
         <h3>Karat IT</h3>
         <address>{"<br>".join(ADDRESS_LINES)}</address>
         <p><b>Phone:</b> <a href="tel:{PHONE_TEL}">{PHONE}</a><br><b>Email:</b> <a href="mailto:{SALES}">{SALES}</a></p>
