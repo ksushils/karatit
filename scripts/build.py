@@ -12,6 +12,9 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 SALES = "support@karatit.com"
 SUPPORT = "support@karatit.com"
+PHONE = "07885 856921"
+PHONE_TEL = "+447885856921"
+ADDRESS_LINES = ["23 Merlins Avenue", "Harrow", "HA2 9ET", "United Kingdom"]
 
 # ---------------------------------------------------------------- content
 SERVICES = [
@@ -485,6 +488,7 @@ def header(r):
   <div class="container topbar__inner">
     <span>Parent company of the Karat group · IT · AI · WhatsApp · Marketplaces</span>
     <nav aria-label="Utility">
+      <a href="tel:{PHONE_TEL}">{PHONE}</a>
       <a href="{r}contact.html#support">Customer Support</a>
       <a href="mailto:{SUPPORT}">{SUPPORT}</a>
     </nav>
@@ -522,6 +526,7 @@ def footer(r):
     <div>
       <a class="brand" href="{r}index.html"><img src="{r}assets/img/karat-logo.jpg" alt="" width="40" height="40"><span>KARAT<b>IT</b></span></a>
       <p>The parent technology company of the Karat group, running IT, AI and digital platforms for our own brands and for clients.</p>
+      <address class="footer__contact">{", ".join(ADDRESS_LINES[:3])}<br><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{SUPPORT}">{SUPPORT}</a></address>
     </div>
     <div><h4>Services</h4>{svc}</div>
     <div><h4>Our brands</h4><a href="https://rcshopper.com/" target="_blank" rel="noopener">RC Shopper</a><a href="https://rckitout.com/" target="_blank" rel="noopener">RC Kitout</a><a href="{r}index.html#bim">BIM Drawings</a><a href="https://karatracing.com/" target="_blank" rel="noopener">Karat Racing</a></div>
@@ -769,8 +774,8 @@ def contact_page():
       </ul>
       <div class="office">
         <h3>Karat IT</h3>
-        <p>[Office address line 1]<br>[Town, Postcode]<br>United Kingdom</p>
-        <p><b>Phone:</b> [Add phone number]<br><b>Email:</b> <a href="mailto:{SALES}">{SALES}</a></p>
+        <address>{"<br>".join(ADDRESS_LINES)}</address>
+        <p><b>Phone:</b> <a href="tel:{PHONE_TEL}">{PHONE}</a><br><b>Email:</b> <a href="mailto:{SALES}">{SALES}</a></p>
       </div>
     </div>
     {enquiry_form()}

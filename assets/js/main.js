@@ -138,8 +138,9 @@
     { k: ['shop', 'store', 'ecommerce', 'e-commerce', 'website', 'web', 'shopify', 'app'], a: 'We build and run e-commerce stores, websites and web apps. We run our own stores, RC Shopper and RC Kitout.', url: 'services/ecommerce-web.html' },
     { k: ['managed', 'helpdesk', 'help desk', 'it support', 'laptop', 'microsoft 365', 'office 365'], a: 'Managed IT & Helpdesk gives you proactive support, patching and device management for a fixed monthly fee.', url: 'services/managed-it.html' },
     { k: ['rc shopper', 'rc kitout', 'bim', 'karat racing', 'group', 'brands', 'companies'], a: 'Karat IT is the parent company of the Karat group (RC Shopper, RC Kitout, BIM Drawings and Karat Racing), and runs technology for all of them.', url: 'index.html#group' },
+    { k: ['phone', 'call', 'number', 'address', 'office', 'where', 'located', 'location', 'visit'], a: 'You can call us on <a href="tel:+447885856921">07885 856921</a>, email <a href="mailto:support@karatit.com">support@karatit.com</a>, or find us at 23 Merlins Avenue, Harrow, HA2 9ET.', html: true },
     { k: ['price', 'pricing', 'cost', 'quote', 'how much'], a: 'Pricing depends on scope. Every plan gets a fixed quote after a free discovery call. Leave your details and we will send one.', lead: true },
-    { k: ['support', 'ticket', 'problem', 'issue', 'broken', 'down'], a: `Existing customers can email ${SUPPORT_EMAIL} to raise a ticket. Or leave a message here and we will pass it on.`, lead: true },
+    { k: ['support', 'ticket', 'problem', 'issue', 'broken', 'down'], a: `Existing customers can email ${SUPPORT_EMAIL} or call 07885 856921 to raise a ticket. Or leave a message here and we will pass it on.`, lead: true },
   ];
   const QUICK = ['WhatsApp solutions', 'AI solutions', 'Marketplaces', 'Get a quote', 'Support'];
 
@@ -244,7 +245,7 @@
       const q = ` ${(alias[t] || t).replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ')} `;
       const hit = KB.map((e) => ({ e, s: e.k.filter((k) => q.includes(k.length <= 3 ? ` ${k} ` : k)).length })).sort((a, b) => b.s - a.s)[0];
       if (hit && hit.s > 0) {
-        say(esc(hit.e.a) + (hit.e.url ? ` <a href="${BASE}${hit.e.url}">Learn more →</a>` : ''));
+        say((hit.e.html ? hit.e.a : esc(hit.e.a)) + (hit.e.url ? ` <a href="${BASE}${hit.e.url}">Learn more →</a>` : ''));
         if (hit.e.lead) return startLead(hit.e.k.includes('support') ? 'Existing customer support' : 'Quote request');
         say('Would you like the team to contact you about this?');
         chips(['Yes, contact me', 'Ask another question']);
