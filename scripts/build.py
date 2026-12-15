@@ -488,24 +488,223 @@ SERVICES = [
         "cat": "commerce",
     },
 ]
+
+# Karat IT's own platforms (external sites)
+PRODUCTS = [
+    {
+        "key": "growcatch", "name": "GrowCatch", "url": "https://growcatch.com/", "status": "Live",
+        "tag": "Websites, Google & AI for small businesses",
+        "summary": "Websites and Google listings set up and run for UK small businesses, plus an AI assistant and WhatsApp ordering that catch the customers they'd otherwise miss.",
+        "price": "£149/month + £199 setup · AI assistant from free",
+        "service": "small-business-websites",
+    },
+    {
+        "key": "stillframe", "name": "Stillframe Studio", "url": "https://studio.karatit.com/", "status": "Early access",
+        "tag": "AI video, image & short-form studio",
+        "summary": "One studio for AI video, images and short-form clips, with a timeline editor, long-video-to-clips and a clear credit cost before every generation.",
+        "price": "Credit-based · early access",
+        "service": "ai-video-studio",
+    },
+    {
+        "key": "karatcloud", "name": "Karat Cloud", "url": "https://hosting.karatit.com/", "status": "Early access",
+        "tag": "UK web hosting & VPS",
+        "summary": "Fast NVMe web hosting and VPS from a UK data centre, with free SSL, daily backups and simple monthly pricing in GBP.",
+        "price": "Web hosting from £1.99/month · VPS from £3/month",
+        "service": "web-hosting-vps",
+    },
+]
+PRODUCT = {x["key"]: x for x in PRODUCTS}
+
+# Menu groups for the Solutions mega menu
+GROUPS = [
+    ("ai", "AI & Automation"),
+    ("digital", "Websites & Commerce"),
+    ("infra", "Hosting & Infrastructure"),
+    ("it", "IT & Security"),
+]
+
+SERVICES += [
+    {
+        "slug": "small-business-websites",
+        "icon": "■",
+        "title": "Small Business Websites & SEO",
+        "short": "Websites & SEO",
+        "summary": "Websites, Google listings and SEO for local businesses, run for you through GrowCatch.",
+        "headline": "Get found. Capture customers. Grow.",
+        "intro": [
+            "Through GrowCatch, our small-business platform, we build your website, sort your Google listing and keep both improving every month. You approve every change before it goes live.",
+            "Add the GrowCatch AI assistant and it answers customers on your website chat and WhatsApp, day and night. It takes enquiries, bookings and orders you would otherwise miss while you're busy.",
+        ],
+        "pains": [
+            "Customers can't find you on Google, or find out-of-date details",
+            "Calls and messages missed while you're on a job or serving",
+            "An old website that's slow, hard to update or not on your own domain",
+            "Paying a marketplace commission on every takeaway order",
+            "No idea whether ChatGPT and other AI assistants recommend you",
+        ],
+        "approach": [
+            ("Free check", "Tell us your business name and town. We show how you appear on Google, on your website and in AI assistants."),
+            ("Preview", "We build your new website from your own details and show you before you pay."),
+            ("Approve & grow", "Approve it and we go live. Then monthly Google listing improvements and a report."),
+        ],
+        "tiers": [
+            ("Local Business Plan", "£149/month + £199 setup", ["Website on your own domain", "Google listing care", "Enquiry alerts to your phone", "Monthly report", "No minimum term"], ("See GrowCatch plans", "https://growcatch.com/pricing")),
+            ("AI Assistant", "Free plan · paid from £29/month", ["Website chat & WhatsApp", "Answers from your own information", "Takes enquiries & bookings", "Hands over to you when needed"], ("Try the AI assistant", "https://growcatch.com/ai-assistant")),
+            ("SEO for any website", "For the site you already have", ["WordPress, Shopify, Wix and more", "Monthly checks & fixes", "You approve changes first", "Monthly report"], ("See SEO plan", "https://growcatch.com/seo")),
+        ],
+        "benefits": [
+            ("Your own domain", "Your website and domain stay yours, with no exit fee."),
+            ("Google listing care", "Hours, photos, services and posts kept up to date, with your approval."),
+            ("AI assistant", "Answers customers 24/7 on your website and WhatsApp."),
+            ("WhatsApp ordering", "Orders and payment links in WhatsApp, with no marketplace commission."),
+            ("Free tools", "Business check, missed-call cost and WhatsApp cost calculators."),
+            ("Made for trades & local services", "Plumbers, salons, takeaways, garages, clinics and more."),
+        ],
+        "proof": "GrowCatch is a Karat IT platform, built and run by the same team that manages the Karat group's own websites, AI and WhatsApp systems.",
+        "faqs": [
+            ("Is there a contract?", "No. GrowCatch plans are month to month. You can cancel any time, with no exit fee."),
+            ("I already have a website. What happens to it?", "GrowCatch maps your old pages to the new ones with redirects before go-live, so you keep your Google rankings. Or use the SEO plan to improve the site you have."),
+            ("Can I see it before paying?", "Yes. You see your new website and your AI assistant answering from your own information before you pay."),
+        ],
+        "related": ["whatsapp-chatbots", "whatsapp-ordering", "ecommerce-web"],
+        "cat": "commerce", "group": "digital", "product": "growcatch",
+    },
+    {
+        "slug": "ai-video-studio",
+        "icon": "◆",
+        "title": "AI Video & Content Studio",
+        "short": "AI Video Studio",
+        "summary": "AI video, images and short-form clips for brands and creators, in Stillframe Studio.",
+        "headline": "Every frame, on demand",
+        "intro": [
+            "Stillframe Studio is Karat IT's AI production platform. It is one studio for AI video, images and short-form content, with a private library and a clear credit cost shown before every generation.",
+            "Make clips from a prompt or an image, turn long recordings into captioned short clips, and edit everything on a timeline that keeps a full revision history. Output is ready for YouTube Shorts, Instagram Reels, Facebook Reels and TikTok.",
+        ],
+        "pains": [
+            "Social channels that need fresh video every week",
+            "Video production that's slow and expensive for every format",
+            "Long recordings and webinars that never get clipped and posted",
+            "AI tools with unclear pricing and surprise bills",
+            "Assets scattered across apps with no version history",
+        ],
+        "approach": [
+            ("Describe it", "Write a prompt, drop in a reference image or start from a saved template."),
+            ("See the cost first", "Every generation shows its credit cost before you confirm."),
+            ("Generate & keep", "Results land in your private library, ready to edit, download or publish."),
+        ],
+        "tiers": [
+            ("Self-serve Studio", "Create it yourself", ["AI Video & AI Image workspaces", "Templates & effects", "Credit cost shown up front", "16:9, 9:16 and 1:1 outputs"], ("Open Stillframe Studio", "https://studio.karatit.com/")),
+            ("Clips & Editing", "Long video to short clips", ["Clipping Studio with explainable scores", "Word-by-word caption editing", "Timeline editor with revisions", "Platform presets"], ("See pricing", "https://studio.karatit.com/pricing")),
+            ("Managed Content", "We produce it for you", ["Product videos & ads in every format", "Brand templates & logos", "Monthly content packs", "Publishing support"], None),
+        ],
+        "benefits": [
+            ("AI Video", "Short clips from a prompt or an image."),
+            ("AI Image", "Generate stills, edit images or work from a reference."),
+            ("Clipping Studio", "Long recordings into captioned, vertical short clips."),
+            ("Timeline editor", "Trim, caption and brand, with every change kept as a revision."),
+            ("Clear credit costs", "A cost quote before every generation and render."),
+            ("Private by default", "Your library stays private, and nothing is published without your approval."),
+        ],
+        "proof": "Stillframe Studio is built and hosted by Karat IT on our own infrastructure. The AI Movie Studio, Marketing Studio and AI Audio workspaces are coming soon.",
+        "faqs": [
+            ("Is Stillframe live?", "It's in early access. Some tools are marked as coming soon, and the site shows exactly what is ready."),
+            ("Who owns what I create?", "Your generations are saved to your private library for you to download, edit and publish."),
+            ("Can you produce content for us?", "Yes. Ask us about managed content packs for your brand."),
+        ],
+        "related": ["ai-services", "small-business-websites", "marketplace"],
+        "cat": "ai", "group": "ai", "product": "stillframe",
+    },
+    {
+        "slug": "web-hosting-vps",
+        "icon": "▣",
+        "title": "Web Hosting & VPS",
+        "short": "Hosting & VPS",
+        "summary": "UK web hosting from £1.99/month and VPS from £3/month, through Karat Cloud.",
+        "headline": "Web hosting & VPS, built for speed",
+        "intro": [
+            "Karat Cloud is our UK hosting platform. Launch a website in minutes on managed web hosting, or get a full virtual server with root access.",
+            "Every plan runs on NVMe storage with free SSL and simple monthly pricing in GBP. There are no contracts, and you can cancel any time.",
+        ],
+        "pains": [
+            "Slow, oversold shared hosting",
+            "Hosting prices that jump after the first year",
+            "No root access when you need to run an app or a bot",
+            "Support that's hard to reach or offshore",
+            "Backups you've never tested",
+        ],
+        "approach": [
+            ("Choose a plan", "Web hosting for websites, or a VPS for full control. Add backups if you want."),
+            ("Create your account", "Sign up and pay securely by card with Stripe."),
+            ("Manage everything", "Services, invoices and support tickets in one dashboard."),
+        ],
+        "tiers": [
+            ("Web Hosting", "From £1.99/month", ["Starter £1.99: 1 site, 10 GB", "Business £3.99: 10 sites, 50 GB", "Pro £6.99: 50 sites, 100 GB", "Free SSL, email & daily backups", "1-click WordPress"], ("See web hosting", "https://hosting.karatit.com/web-hosting")),
+            ("VPS", "From £3/month", ["Nano £3: 1 vCPU, 1 GB RAM", "Small £4: 1 vCPU, 2 GB RAM", "Medium £7: 2 vCPU, 4 GB RAM", "NVMe, dedicated IPv4, full root", "Backups +£1/month"], ("See VPS plans", "https://hosting.karatit.com/vps")),
+            ("Managed Hosting", "We run it for you", ["Migration from your current host", "Patching & monitoring", "Performance tuning", "Backup & DR testing"], None),
+        ],
+        "benefits": [
+            ("NVMe storage", "Quick page loads and snappy databases on every plan."),
+            ("Full root on VPS", "Install anything: containers, bots, game servers or apps."),
+            ("Daily backups", "Included on web hosting, and £1/month on VPS, kept 7 days."),
+            ("Secure by default", "Free SSL, firewalled servers and two-factor login."),
+            ("Simple billing", "Monthly card billing in GBP, and cancel from your dashboard."),
+            ("UK support", "Open a ticket and talk to real engineers in the UK."),
+        ],
+        "proof": "Karat Cloud runs in the UK data centre Karat IT manages. It's the same infrastructure that hosts the Karat group's own sites and platforms.",
+        "faqs": [
+            ("What's the difference between web hosting and a VPS?", "Web hosting is managed for you: upload your site and go. A VPS is your own virtual server with root access, so you can install anything."),
+            ("Can I upgrade later?", "Yes. You can move to a bigger plan from your dashboard at any time."),
+            ("Which operating systems can I use on a VPS?", "Ubuntu and Debian at launch, with more to follow."),
+        ],
+        "related": ["data-centre", "cloud-hosting", "managed-it"],
+        "cat": "infra", "group": "infra", "product": "karatcloud",
+    },
+]
+
+# Menu group, and the platform behind each existing service
+for _s in SERVICES:
+    if "group" not in _s: _s["group"] = ({"managed-it": "it", "ai-services": "ai", "whatsapp-chatbots": "ai", "whatsapp-ordering": "ai",
+                            "marketplace": "digital", "data-centre": "infra", "cloud-hosting": "infra",
+                            "cyber-security": "it", "networking": "it", "ecommerce-web": "digital"}[_s["slug"]])
+for _slug, _prod in {"whatsapp-chatbots": "growcatch", "whatsapp-ordering": "growcatch", "data-centre": "karatcloud", "cloud-hosting": "karatcloud"}.items():
+    next(x for x in SERVICES if x["slug"] == _slug)["product"] = _prod
+
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 e = html.escape
 
 
 # ---------------------------------------------------------------- layout
 def header(r):
-    items = "".join(
-        f'<a href="{r}services/{s["slug"]}.html"><b>{e(s["title"])}</b><small>{e(s["summary"])}</small></a>'
-        for s in SERVICES
+    cols = ""
+    for g, label in GROUPS:
+        links = "".join(
+            f'<a href="{r}services/{x["slug"]}.html"><b>{e(x["title"])}</b><small>{e(x["summary"])}</small></a>'
+            for x in SERVICES if x["group"] == g
+        )
+        cols += f'<div class="mega__col"><h5>{e(label)}</h5>{links}</div>'
+    prods = "".join(
+        f'<a href="{x["url"]}" target="_blank" rel="noopener" class="mega__prod">'
+        f'<b>{e(x["name"])} <em class="pill{" pill--live" if x["status"] == "Live" else ""}">{e(x["status"])}</em></b>'
+        f'<small>{e(x["tag"])}</small></a>'
+        for x in PRODUCTS
+    )
+    group = "".join(
+        f'<a href="{u}"{" target=_blank rel=noopener" if u.startswith("http") else ""}><b>{n}</b><small>{d}</small></a>'
+        for n, d, u in [
+            ("RC Shopper", "RC drift cars & parts, UK", "https://rcshopper.com/"),
+            ("RC Kitout", "Worldwide RC hobby store", "https://rckitout.com/"),
+            ("BIM Drawings", "BIM modelling & drawings", f"{r}index.html#bim"),
+            ("Karat Racing", "Junior single-seater motorsport", "https://karatracing.com/"),
+        ]
     )
     return f"""<!-- HEADER -->
 <div class="topbar">
   <div class="container topbar__inner">
-    <span>Parent company of the Karat group · IT · AI · WhatsApp · Marketplaces</span>
+    <span>Parent company of the Karat group · IT · AI · Hosting · WhatsApp</span>
     <nav aria-label="Utility">
       <a href="tel:{PHONE_TEL}">{PHONE}</a>
-      <a href="{r}contact.html#support">Customer Support</a>
-      <a href="mailto:{SUPPORT}">{SUPPORT}</a>
+      <a href="{r}contact.html#support">Support</a>
+      <a href="https://hosting.karatit.com/login" target="_blank" rel="noopener">Client login</a>
     </nav>
   </div>
 </div>
@@ -519,14 +718,20 @@ def header(r):
       <span></span><span></span><span></span>
     </button>
     <nav class="nav" id="nav" aria-label="Main">
-      <div class="has-menu">
-        <a href="{r}services/index.html" class="has-menu__link">Services <span aria-hidden="true">▾</span></a>
-        <div class="mega">{items}<a class="mega__all" href="{r}services/index.html">View all services →</a></div>
+      <div class="has-menu has-menu--wide">
+        <a href="{r}services/index.html" class="has-menu__link" aria-haspopup="true" aria-expanded="false">Solutions <span aria-hidden="true">▾</span></a>
+        <div class="mega mega--wide">{cols}<a class="mega__all" href="{r}services/index.html">View all solutions →</a></div>
       </div>
-      <a href="{r}services/ai-services.html">AI</a>
-      <a href="{r}services/whatsapp-chatbots.html">WhatsApp</a>
-      <a href="{r}index.html#group">Karat Group</a>
-            <a href="{r}contact.html" class="btn btn--gold btn--sm">Contact us</a>
+      <div class="has-menu">
+        <a href="{r}index.html#platforms" class="has-menu__link" aria-haspopup="true" aria-expanded="false">Products <span aria-hidden="true">▾</span></a>
+        <div class="mega mega--narrow">{prods}<a class="mega__all" href="{r}index.html#platforms">About our platforms →</a></div>
+      </div>
+      <div class="has-menu">
+        <a href="{r}index.html#group" class="has-menu__link" aria-haspopup="true" aria-expanded="false">Karat Group <span aria-hidden="true">▾</span></a>
+        <div class="mega mega--narrow">{group}<a class="mega__all" href="{r}index.html#group">About the group →</a></div>
+      </div>
+      <a href="{r}contact.html">Contact</a>
+      <a href="{r}contact.html?topic=Quote%20request" class="btn btn--gold btn--sm">Get a quote</a>
     </nav>
   </div>
 </header>
@@ -544,6 +749,7 @@ def footer(r):
       <address class="footer__contact">{", ".join(ADDRESS_LINES[:3])}<br><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{SUPPORT}">{SUPPORT}</a></address>
     </div>
     <div><h4>Services</h4>{svc}</div>
+    <div><h4>Products</h4>{"".join(f'<a href="{x["url"]}" target="_blank" rel="noopener">{e(x["name"])}</a>' for x in PRODUCTS)}</div>
     <div><h4>Our brands</h4><a href="https://rcshopper.com/" target="_blank" rel="noopener">RC Shopper</a><a href="https://rckitout.com/" target="_blank" rel="noopener">RC Kitout</a><a href="{r}index.html#bim">BIM Drawings</a><a href="https://karatracing.com/" target="_blank" rel="noopener">Karat Racing</a></div>
     <div><h4>Company</h4><a href="{r}index.html#group">About the group</a><a href="{r}contact.html">Contact</a><a href="{r}contact.html#support">Support</a><a href="#">Privacy</a><a href="#">Terms</a></div>
   </div>
@@ -579,7 +785,7 @@ def page(title, desc, body, r):
 
 
 def topic_options(selected=None):
-    topics = [s["title"] for s in SERVICES] + ["BIM Drawings", "Free Security Assessment", "Existing customer support", "Partnerships", "Careers", "Other"]
+    topics = ["Quote request"] + [s["title"] for s in SERVICES] + ["BIM Drawings", "Free Security Assessment", "Existing customer support", "Partnerships", "Careers", "Other"]
     return "".join(f'<option{" selected" if t == selected else ""}>{e(t)}</option>' for t in topics)
 
 
@@ -608,14 +814,30 @@ def service_page(s):
     steps = "".join(
         f'<li><span>0{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(s["approach"], 1)
     )
+    def tier_btn(i, link):
+        cls = "btn--gold" if i == 1 else "btn--ghost"
+        if link:
+            return f'<a class="btn {cls}" href="{link[1]}" target="_blank" rel="noopener">{e(link[0])} ↗</a>'
+        return f'<a class="btn {cls}" href="{r}contact.html?topic={e(s["title"])}">Get a quote</a>'
     tiers = "".join(
         f'<article class="tier{" tier--featured" if i == 1 else ""}">'
-        f'{"<span class=tier__badge>Most popular</span>" if i == 1 else ""}'
-        f'<h3>{e(n)}</h3><p class="tier__sub">{e(sub)}</p><ul class="ticks">'
-        + "".join(f"<li>{e(f)}</li>" for f in feats)
-        + f'</ul><a class="btn {"btn--gold" if i == 1 else "btn--ghost"}" href="{r}contact.html?topic={e(s["title"])}">Get a quote</a></article>'
-        for i, (n, sub, feats) in enumerate(s["tiers"])
+        f'{"<span class=tier__badge>Most popular</span>" if i == 1 and not s.get("product") else ""}'
+        f'<h3>{e(t[0])}</h3><p class="tier__sub">{e(t[1])}</p><ul class="ticks">'
+        + "".join(f"<li>{e(f)}</li>" for f in t[2])
+        + "</ul>" + tier_btn(i, t[3] if len(t) > 3 else None) + "</article>"
+        for i, t in enumerate(s["tiers"])
     )
+    prod = PRODUCT.get(s.get("product"))
+    prod_band = ""
+    if prod:
+        prod_band = f"""
+<section class="prodband">
+  <div class="container prodband__inner">
+    <div><p class="eyebrow">Powered by a Karat IT platform <em class="pill{" pill--live" if prod["status"] == "Live" else ""}">{e(prod["status"])}</em></p>
+    <h3>{e(prod["name"])}: {e(prod["tag"])}</h3><p>{e(prod["summary"])}</p><p class="prodband__price">{e(prod["price"])}</p></div>
+    <a class="btn btn--gold" href="{prod["url"]}" target="_blank" rel="noopener">Visit {e(prod["name"])} ↗</a>
+  </div>
+</section>"""
     benefits = "".join(
         f'<article class="card"><div class="card__icon">{s["icon"]}</div><h3>{e(t)}</h3><p>{e(d)}</p></article>'
         for t, d in s["benefits"]
@@ -633,9 +855,10 @@ def service_page(s):
     <p class="eyebrow">{e(s["title"])}</p>
     <h1>{e(s["headline"])}</h1>
     <p class="lead">{e(s["summary"])}</p>
-    <div class="hero__cta"><a class="btn btn--gold" href="{r}contact.html?topic={e(s["title"])}">Speak to our team</a><a class="btn btn--ghost" href="#plans">See plans</a></div>
+    <div class="hero__cta"><a class="btn btn--gold" href="{r}contact.html?topic={e(s["title"])}">Speak to our team</a>{f'<a class="btn btn--ghost" href="{prod["url"]}" target="_blank" rel="noopener">Visit {e(prod["name"])} ↗</a>' if prod else '<a class="btn btn--ghost" href="#plans">See plans</a>'}</div>
   </div>
 </section>
+{prod_band}
 
 <section class="section">
   <div class="container split__inner split__inner--top">
@@ -656,7 +879,7 @@ def service_page(s):
 
 <section class="section" id="plans">
   <div class="container">
-    <div class="section__head"><p class="eyebrow">Service options</p><h2>Choose the level that fits</h2><p>Every plan is tailored after a free discovery call. Pricing is fixed and agreed up front.</p></div>
+    <div class="section__head"><p class="eyebrow">Service options</p><h2>Choose the level that fits</h2><p>{"Prices are from the live " + e(prod["name"]) + " site and may change. Need something bespoke? Talk to us." if s.get("product") in ("growcatch", "karatcloud", "stillframe") and any(len(t) > 3 and t[3] for t in s["tiers"]) else "Every plan is tailored after a free discovery call. Pricing is fixed and agreed up front."}</p></div>
     <div class="tiers">{tiers}</div>
   </div>
 </section>
@@ -671,7 +894,7 @@ def service_page(s):
 <section class="proof">
   <div class="container proof__inner">
     <img src="{r}assets/img/karat-logo.jpg" alt="" width="72" height="72">
-    <div><p class="eyebrow">Proven on our own brands</p><p class="proof__text">{e(s["proof"])}</p></div>
+    <div><p class="eyebrow">{"Built by Karat IT" if s.get("product") and s["slug"] in ("small-business-websites", "ai-video-studio", "web-hosting-vps") else "Proven on our own brands"}</p><p class="proof__text">{e(s["proof"])}</p></div>
     <a class="btn btn--ghost" href="{r}index.html#portfolio">See our brands</a>
   </div>
 </section>
@@ -702,10 +925,16 @@ def service_page(s):
 
 def services_index():
     r = "../"
+    card = lambda s: (f'<a class="card" href="{s["slug"]}.html"><div class="card__icon">{s["icon"]}</div><h3>{e(s["title"])}</h3>'
+                      f'<p>{e(s["summary"])}</p><span class="link">Learn more →</span></a>')
     cards = "".join(
-        f'<a class="card" href="{s["slug"]}.html"><div class="card__icon">{s["icon"]}</div><h3>{e(s["title"])}</h3>'
-        f'<p>{e(s["summary"])}</p><span class="link">Learn more →</span></a>'
-        for s in SERVICES
+        f'<div class="svc-group"><h2>{e(label)}</h2><div class="cards cards--3">{"".join(card(x) for x in SERVICES if x["group"] == g)}</div></div>'
+        for g, label in GROUPS
+    )
+    prods = "".join(
+        f'<a class="card prod-card" href="{x["url"]}" target="_blank" rel="noopener"><em class="pill{" pill--live" if x["status"] == "Live" else ""}">{e(x["status"])}</em>'
+        f'<h3>{e(x["name"])}</h3><p class="prod-card__tag">{e(x["tag"])}</p><p>{e(x["summary"])}</p><p class="prodband__price">{e(x["price"])}</p><span class="link">Visit {e(x["name"])} ↗</span></a>'
+        for x in PRODUCTS
     )
     body = f"""
 <section class="page-hero">
@@ -713,11 +942,14 @@ def services_index():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{r}index.html">Home</a> / <span>Services</span></nav>
     <p class="eyebrow">Solutions &amp; Services</p>
     <h1>Everything your business runs on</h1>
-    <p class="lead">Managed IT, AI, data centre, cloud, security, networking and e-commerce, from one accountable partner.</p>
+    <p class="lead">AI and automation, websites and commerce, hosting and infrastructure, and IT and security, from one accountable partner and its own platforms.</p>
   </div>
 </section>
 <section class="section">
-  <div class="container"><div class="cards cards--3">{cards}</div></div>
+  <div class="container">{cards}</div>
+</section>
+<section class="section section--alt">
+  <div class="container"><div class="section__head"><p class="eyebrow">Our products</p><h2>Platforms you can sign up to today</h2></div><div class="cards cards--3">{prods}</div></div>
 </section>
 <section class="cta-band">
   <div class="container cta-band__inner">

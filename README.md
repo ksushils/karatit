@@ -3,7 +3,7 @@
 Static site for Karat IT, the parent technology company of the Karat group. It manages RC Shopper, RC Kitout, BIM Drawings and Karat Racing, and offers AI solutions, WhatsApp chatbots and ordering, marketplace solutions, managed IT and data centre services.
 
 - `index.html`: homepage
-- `services/`: services hub plus 10 service pages (AI solutions, WhatsApp chatbots, WhatsApp ordering, marketplace solutions, managed IT, data centre, cloud & backup, cyber security, networking, e-commerce & web)
+- `services/`: services hub (grouped) plus 13 service pages, including Small Business Websites & SEO (GrowCatch), AI Video & Content Studio (Stillframe Studio) and Web Hosting & VPS (Karat Cloud)
 - `contact.html`: contact page with sales, support, security assessment and partner routes, plus an enquiry form
 - `scripts/build.py`: **generates the service pages, services hub and contact page, and syncs the shared header/footer into `index.html`.** Edit the content in this file, then run `python3 scripts/build.py`. Don't hand-edit the generated pages. It also links `style.css` and `main.js` with a `?v=` content hash on every page (including `index.html`), so Cloudflare and browsers pick up changes without a cache purge: re-run it after editing either file.
 - `assets/css/style.css`: blue and gold theme taken from the logo

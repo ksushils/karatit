@@ -9,7 +9,23 @@
     toggle.setAttribute('aria-expanded', String(open));
   };
   toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  nav.querySelectorAll('a:not(.has-menu__link)').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  // Dropdown menus: hover/focus on desktop, tap to expand on mobile
+  const mobileNav = window.matchMedia('(max-width: 820px)');
+  document.querySelectorAll('.has-menu').forEach((m) => {
+    const link = m.querySelector('.has-menu__link');
+    link.addEventListener('click', (e) => {
+      if (!mobileNav.matches) return;
+      e.preventDefault();
+      const open = !m.classList.contains('is-open');
+      document.querySelectorAll('.has-menu.is-open').forEach((o) => { o.classList.remove('is-open'); o.querySelector('.has-menu__link').setAttribute('aria-expanded', 'false'); });
+      m.classList.toggle('is-open', open);
+      link.setAttribute('aria-expanded', String(open));
+    });
+    m.addEventListener('mouseenter', () => { if (!mobileNav.matches) link.setAttribute('aria-expanded', 'true'); });
+    m.addEventListener('mouseleave', () => { if (!mobileNav.matches) link.setAttribute('aria-expanded', 'false'); });
+  });
 
   // Background video: pause/play + respect reduced motion
   const video = document.querySelector('.hero__video');
@@ -127,12 +143,15 @@
   // ---------------------------------------------------------------
   // Karat Assistant: a guided chat widget for FAQs and enquiries.
   const KB = [
+    { k: ['hosting', 'vps', 'host my', 'karat cloud', 'domain', 'wordpress', 'server'], a: 'Karat Cloud, our UK hosting platform, offers web hosting from £1.99/month and VPS from £3/month, with NVMe storage, free SSL and daily backups.', url: 'services/web-hosting-vps.html' },
+    { k: ['video', 'image', 'stillframe', 'studio', 'clips', 'reels', 'tiktok', 'shorts', 'content'], a: 'Stillframe Studio, our AI production platform (in early access), creates AI video, images and short-form clips with a clear credit cost before every generation.', url: 'services/ai-video-studio.html' },
+    { k: ['growcatch', 'small business', 'google listing', 'local', 'seo', 'missed call', 'plumber', 'salon', 'takeaway'], a: 'GrowCatch, our small-business platform, builds and runs your website and Google listing (£149/month + £199 setup), with an AI assistant from free and WhatsApp ordering.', url: 'services/small-business-websites.html' },
     { k: ['whatsapp', 'chatbot', 'chat bot', 'bot'], a: 'We build AI chatbots on the official WhatsApp Business Platform for 24/7 sales, support and bookings, with hand-over to your team.', url: 'services/whatsapp-chatbots.html' },
     { k: ['order', 'ordering', 'restaurant', 'takeaway', 'basket'], a: 'Our WhatsApp Ordering System lets customers browse, order and pay inside WhatsApp, synced with your store and stock.', url: 'services/whatsapp-ordering.html' },
     { k: ['marketplace', 'amazon', 'ebay', 'vendor', 'multi-vendor', 'seller'], a: 'We build multi-vendor marketplaces and connect stores to Amazon, eBay and more, all managed from one stock list.', url: 'services/marketplace.html' },
     { k: ['ai', 'artificial', 'llm', 'rag', 'automation', 'agent', 'gpt'], a: 'Our AI Solutions cover AI agents, private knowledge assistants, document/OCR intelligence, vision AI and analytics.', url: 'services/ai-services.html' },
-    { k: ['data centre', 'data center', 'datacenter', 'server', 'colocation', 'gpu', 'rack'], a: 'We manage our own data centre: colocation, dedicated servers, private cloud and GPU-ready capacity, monitored 24/7.', url: 'services/data-centre.html' },
-    { k: ['cloud', 'hosting', 'backup', 'disaster', 'aws', 'azure'], a: 'We design and manage hybrid cloud, web hosting, and immutable backup with tested disaster recovery.', url: 'services/cloud-hosting.html' },
+    { k: ['data centre', 'data center', 'datacenter', 'colocation', 'gpu', 'rack'], a: 'We manage our own data centre: colocation, dedicated servers, private cloud and GPU-ready capacity, monitored 24/7.', url: 'services/data-centre.html' },
+    { k: ['cloud', 'backup', 'disaster', 'aws', 'azure'], a: 'We design and manage hybrid cloud, web hosting, and immutable backup with tested disaster recovery.', url: 'services/cloud-hosting.html' },
     { k: ['security', 'cyber', 'phishing', 'mfa', 'ransomware', 'cyber essentials'], a: 'Cyber Security covers endpoint, identity, email and network protection, and starts with a free security assessment.', url: 'services/cyber-security.html' },
     { k: ['network', 'wifi', 'wi-fi', 'vpn', 'sd-wan', 'broadband', 'internet'], a: 'We design, install and manage office, warehouse and event networks, including Wi-Fi, VPN and SD-WAN.', url: 'services/networking.html' },
     { k: ['shop', 'store', 'ecommerce', 'e-commerce', 'website', 'web', 'shopify', 'app'], a: 'We build and run e-commerce stores, websites and web apps. We run our own stores, RC Shopper and RC Kitout.', url: 'services/ecommerce-web.html' },
